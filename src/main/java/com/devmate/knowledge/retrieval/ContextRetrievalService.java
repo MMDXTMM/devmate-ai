@@ -75,6 +75,15 @@ public class ContextRetrievalService {
     }
 
     public RetrievalSearchResponse search(Long projectId, RetrievalSearchCommand command) {
+        return search(projectId, command, true);
+    }
+
+    /** Fixed evaluations exclude mutable, user-specific guide hints. */
+    public RetrievalSearchResponse searchForEvaluation(Long projectId, RetrievalSearchCommand command) {
+        return search(projectId, command, false);
+    }
+
+    private RetrievalSearchResponse search(Long projectId, RetrievalSearchCommand command, boolean allowTopicHints) {
         ProjectResponse project = projectService.getProject(projectId);
         String revision = resolveRevision(project, command.revision());
         int topK = command.topK() == null ? properties.getDefaultTopK() : command.topK();
@@ -95,7 +104,7 @@ public class ContextRetrievalService {
         List<KnowledgeChunk> candidates = new ArrayList<>(loaded.stream()
                 .limit(properties.getCandidateLimit()).toList());
 
-        boolean topicSeeds = (command.seedChunkIds() == null || command.seedChunkIds().isEmpty())
+        boolean topicSeeds = allowTopicHints && (command.seedChunkIds() == null || command.seedChunkIds().isEmpty())
                 && !RetrievalQueryTargets.hasExplicitTarget(command.query())
                 && org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication() != null
                 && org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication().getPrincipal()

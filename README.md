@@ -204,6 +204,10 @@ cp src/main/resources/application-local.yml.example \
 
 ## 文档
 
+- [软件工程毕业设计：调研、定位与补强路线](docs/GRADUATION_DESIGN_RESEARCH.md)
+- [核心代码与毕业答辩手册](docs/CORE_CODE_DEFENSE_GUIDE.md)
+- [检索评测操作与结果解释](docs/RETRIEVAL_EVALUATION_GUIDE.md)
+- [毕业设计补强验收记录](docs/GRADUATION_DESIGN_VERIFICATION.md)
 - [开发贡献检查清单](CONTRIBUTING.md)
 - [工程开发与运维规范](docs/ENGINEERING_STANDARDS.md)
 - [API 契约治理](docs/API_CONTRACTS.md)

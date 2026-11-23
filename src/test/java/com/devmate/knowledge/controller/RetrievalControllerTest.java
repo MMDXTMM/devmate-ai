@@ -232,7 +232,7 @@ class RetrievalControllerTest {
 
         mockMvc.perform(post("/api/projects/{projectId}/retrieval/evaluation-runs", project.getId())
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"datasetVersion\":\"baseline-v1\"}"))
+                        .content("{\"datasetVersion\":\"baseline-v1\",\"tokenBudget\":500}"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.status").value("SUCCEEDED"))
                 .andExpect(jsonPath("$.data.retrievalConfigVersion").value("lexical-graph-v3"))
@@ -242,15 +242,84 @@ class RetrievalControllerTest {
                 .andExpect(jsonPath("$.data.precisionAtK").value(0.333333))
                 .andExpect(jsonPath("$.data.hitRateAtK").value(1.0))
                 .andExpect(jsonPath("$.data.meanReciprocalRank").value(1.0))
-                .andExpect(jsonPath("$.data.cases[0].relevantRetrieved").value(1));
+                .andExpect(jsonPath("$.data.cases[0].relevantRetrieved").value(1))
+                .andExpect(jsonPath("$.data.datasetFingerprint").isString())
+                .andExpect(jsonPath("$.data.cases[0].audit.tokenBudget").value(500))
+                .andExpect(jsonPath("$.data.cases[0].audit.executedMode").value("LEXICAL"))
+                .andExpect(jsonPath("$.data.cases[0].audit.elapsedMs").isNumber())
+                .andExpect(jsonPath("$.data.cases[0].audit.hits[0].chunkId").isString())
+                .andExpect(jsonPath("$.data.cases[0].audit.hits[0].rank").value(1))
+                .andExpect(jsonPath("$.data.cases[0].audit.hits[0].relevant").value(true))
+                .andExpect(jsonPath("$.data.cases[0].audit.hits[0].excerpt").doesNotExist());
+
+        var savedCase = evaluationCaseMapper.selectList(null).getFirst();
+        savedCase.setExpectedFilePath("changed-after-run.java");
+        evaluationCaseMapper.updateById(savedCase);
 
         mockMvc.perform(get("/api/projects/{projectId}/retrieval/evaluation-runs/latest", project.getId())
                         .queryParam("datasetVersion", "baseline-v1"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.data.cases[0].name").value("reserve-stock-method"));
+                .andExpect(jsonPath("$.data.cases[0].name").value("reserve-stock-method"))
+                .andExpect(jsonPath("$.data.cases[0].audit.expectedFilePath")
+                        .value("src/main/java/com/example/OrderService.java"))
+                .andExpect(jsonPath("$.data.cases[0].audit.tokenBudget").value(500));
 
         org.assertj.core.api.Assertions.assertThat(evaluationCaseMapper.selectCount(null)).isEqualTo(1);
         org.assertj.core.api.Assertions.assertThat(evaluationRunMapper.selectCount(null)).isEqualTo(1);
+        org.assertj.core.api.Assertions.assertThat(evaluationRunMapper.selectList(null).getFirst().getResultJson())
+                .doesNotContain("excerpt", "validateStock(productId)");
+    }
+
+    @Test
+    void validatesEvaluationBudgetAndRetainsLegacyResultWithoutInventingAudit() throws Exception {
+        for (int budget : List.of(99, 12001)) {
+            mockMvc.perform(post("/api/projects/{projectId}/retrieval/evaluation-runs", project.getId())
+                            .contentType(MediaType.APPLICATION_JSON)
+                            .content("{\"datasetVersion\":\"v1\",\"tokenBudget\":" + budget + "}"))
+                    .andExpect(status().isBadRequest());
+        }
+        var legacy = objectMapper.readValue("""
+                {"name":"old","query":"order","topK":3,"expectationResolved":true,
+                 "expectedCount":1,"relevantRetrieved":1,"recallAtK":1,
+                 "precisionAtK":0.333333,"reciprocalRank":1,"note":null}
+                """, com.devmate.knowledge.dto.RetrievalEvaluationCaseResultResponse.class);
+        org.assertj.core.api.Assertions.assertThat(legacy.audit()).isNull();
+        var stored = new com.devmate.knowledge.entity.RetrievalEvaluationRun();
+        stored.setProjectId(project.getId()); stored.setRevision(REVISION); stored.setDatasetVersion("legacy-v1");
+        stored.setRetrievalConfigVersion("lexical-graph-v1"); stored.setRetrievalMode("LEXICAL"); stored.setStatus("SUCCEEDED");
+        stored.setTotalCases(1); stored.setResolvedCases(1);
+        stored.setRecallAtK(java.math.BigDecimal.ONE); stored.setPrecisionAtK(java.math.BigDecimal.ONE);
+        stored.setHitRateAtK(java.math.BigDecimal.ONE); stored.setMeanReciprocalRank(java.math.BigDecimal.ONE);
+        stored.setResultJson(objectMapper.writeValueAsString(List.of(legacy)));
+        stored.setCreatedAt(LocalDateTime.now()); stored.setStartedAt(LocalDateTime.now()); stored.setFinishedAt(LocalDateTime.now());
+        evaluationRunMapper.insert(stored);
+        mockMvc.perform(get("/api/projects/{projectId}/retrieval/evaluation-runs/latest", project.getId())
+                        .queryParam("datasetVersion", "legacy-v1"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.cases[0].audit").doesNotExist())
+                .andExpect(jsonPath("$.data.datasetFingerprint").doesNotExist());
+    }
+
+    @Test
+    void snapshotsUnresolvedCasesAndDoesNotCountThemAsRetrievalFailures() throws Exception {
+        for (String path : List.of("src/main/java/com/example/OrderService.java", "missing.java")) {
+            mockMvc.perform(post("/api/projects/{projectId}/retrieval/evaluation-cases", project.getId())
+                            .contentType(MediaType.APPLICATION_JSON)
+                            .content(objectMapper.writeValueAsString(java.util.Map.of(
+                                    "datasetVersion", "partial-v1", "name", path,
+                                    "query", "OrderService.reserveStock", "expectedFilePath", path, "topK", 3))))
+                    .andExpect(status().isOk());
+        }
+        mockMvc.perform(post("/api/projects/{projectId}/retrieval/evaluation-runs", project.getId())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"datasetVersion\":\"partial-v1\"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.totalCases").value(2))
+                .andExpect(jsonPath("$.data.resolvedCases").value(1))
+                .andExpect(jsonPath("$.data.cases[1].expectationResolved").value(false))
+                .andExpect(jsonPath("$.data.cases[1].audit.expectedFilePath").value("missing.java"))
+                .andExpect(jsonPath("$.data.cases[1].audit.executedMode").value("NOT_RUN"))
+                .andExpect(jsonPath("$.data.cases[1].audit.hits", hasSize(0)));
     }
 
     @Test
@@ -353,7 +422,9 @@ class RetrievalControllerTest {
                 .andExpect(status().isOk());
         mockMvc.perform(post("/api/projects/{projectId}/embeddings/index",project.getId()))
                 .andExpect(status().isOk());
-        for (String mode : List.of("LEXICAL","HYBRID")) mockMvc.perform(
+        String fingerprint = null;
+        for (String mode : List.of("LEXICAL","HYBRID")) {
+            var response = mockMvc.perform(
                 post("/api/projects/{projectId}/retrieval/evaluation-runs",project.getId())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"datasetVersion\":\"retrieval-regression-v1\",\"retrievalMode\":\"" + mode + "\"}"))
@@ -361,7 +432,18 @@ class RetrievalControllerTest {
                 .andExpect(jsonPath("$.data.totalCases").value(4))
                 .andExpect(jsonPath("$.data.resolvedCases").value(4))
                 .andExpect(jsonPath("$.data.recallAtK").value(1.0))
-                .andExpect(jsonPath("$.data.meanReciprocalRank").value(1.0));
+                .andExpect(jsonPath("$.data.meanReciprocalRank").value(1.0))
+                .andExpect(jsonPath("$.data.cases[0].audit.executedMode").value(mode))
+                .andExpect(jsonPath("$.data.cases[0].audit.tokenBudget").value(4000))
+                .andReturn();
+            var data = objectMapper.readTree(response.getResponse().getContentAsString()).path("data");
+            String digest = data.path("datasetFingerprint").asText();
+            org.assertj.core.api.Assertions.assertThat(digest).matches("[0-9a-f]{64}");
+            if (fingerprint == null) fingerprint = digest;
+            else org.assertj.core.api.Assertions.assertThat(digest).isEqualTo(fingerprint);
+            if ("HYBRID".equals(mode)) org.assertj.core.api.Assertions.assertThat(
+                    data.path("cases").get(0).path("audit").path("embeddingProvider").asText()).isEqualTo("LOCAL");
+        }
         org.assertj.core.api.Assertions.assertThat(evaluationRunMapper.selectCount(null)).isEqualTo(2);
     }
 

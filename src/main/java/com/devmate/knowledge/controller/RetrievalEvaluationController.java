@@ -56,7 +56,7 @@ public class RetrievalEvaluationController {
     }
 
     @PostMapping("/evaluation-runs")
-    @Operation(summary = "执行检索评测")
+    @Operation(summary = "执行检索评测", description = "固定当前源码版本和每题预算，保存逐题排名及环境快照；不生成问答。向量模式未就绪返回400，不以降级结果冒充成功。")
     public ApiResponse<RetrievalEvaluationRunResponse> run(
             @Positive(message = "项目ID必须大于0") @PathVariable Long projectId,
             @Valid @RequestBody RunRetrievalEvaluationRequest request
@@ -64,7 +64,8 @@ public class RetrievalEvaluationController {
         return ApiResponse.success(evaluationService.run(
                 projectId,
                 request.datasetVersion(),
-                request.retrievalMode()
+                request.retrievalMode(),
+                request.tokenBudget()
         ));
     }
 

@@ -148,6 +148,18 @@ class AuthenticationAndProjectAccessTest {
                         """), bobToken);
         expectForbidden(delete("/api/projects/{id}", projectId), bobToken);
         expectForbidden(post("/api/projects/{id}/imports", projectId), bobToken);
+        expectForbidden(get("/api/projects/{id}/retrieval/evaluation-cases", projectId)
+                .param("datasetVersion", "v1"), bobToken);
+        expectForbidden(get("/api/projects/{id}/retrieval/evaluation-runs/latest", projectId)
+                .param("datasetVersion", "v1"), bobToken);
+        expectForbidden(post("/api/projects/{id}/retrieval/evaluation-runs", projectId)
+                .contentType(MediaType.APPLICATION_JSON).content("{\"datasetVersion\":\"v1\",\"tokenBudget\":500}"), bobToken);
+        expectForbidden(post("/api/projects/{id}/retrieval/evaluation-cases", projectId)
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{\"datasetVersion\":\"v1\",\"name\":\"test\",\"query\":\"login\",\"expectedFilePath\":\"login.ts\"}"), bobToken);
+        mockMvc.perform(post("/api/projects/{id}/retrieval/evaluation-runs", projectId)
+                .contentType(MediaType.APPLICATION_JSON).content("{\"datasetVersion\":\"v1\"}"))
+                .andExpect(status().isUnauthorized());
         expectForbidden(post("/api/projects/{id}/review-workflows", projectId)
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("{\"attemptKey\":\"123e4567-e89b-42d3-a456-426614174000\"}"), bobToken);

@@ -10,6 +10,7 @@ public record RetrievalEvaluationCaseResultResponse(
         double recallAtK,
         double precisionAtK,
         double reciprocalRank,
-        String note
+        String note,
+        RetrievalEvaluationAuditResponse audit
 ) {
 }

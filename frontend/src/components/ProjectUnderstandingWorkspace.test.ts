@@ -98,6 +98,9 @@ describe('ProjectUnderstandingWorkspace', () => {
     await flushPromises()
     expect(wrapper.find('.review-primary-action').exists()).toBe(false)
     expect(wrapper.get('.workspace-primary-actions').text()).toContain('查看项目源码')
+    const evaluationButton = wrapper.findAll('.advanced-actions button').find(button => button.text().includes('检索评测'))!
+    await evaluationButton.trigger('click')
+    expect(wrapper.emitted('retrievalEvaluation')).toHaveLength(1)
   })
 
   it('passes a suggested business question to the AI conversation', async () => {

@@ -12,6 +12,7 @@ import StaticAnalysisModal from './components/StaticAnalysisModal.vue'
 import RetrievalModal from './components/RetrievalModal.vue'
 import AiReviewModal from './components/AiReviewModal.vue'
 import ReviewEvaluationModal from './components/ReviewEvaluationModal.vue'
+import RetrievalEvaluationModal from './components/RetrievalEvaluationModal.vue'
 import ModelConnectionModal from './components/ModelConnectionModal.vue'
 import ModelSetupRequiredDialog from './components/ModelSetupRequiredDialog.vue'
 import { modelAccessKey } from './composables/useModelAccess'
@@ -43,6 +44,7 @@ const analysisProject = ref<Project | null>(null)
 const retrievalProject = ref<Project | null>(null)
 const aiReviewProject = ref<Project | null>(null)
 const evaluationProject = ref<Project | null>(null)
+const retrievalEvaluationProject = ref<Project | null>(null)
 const modelConnectionsOpen = ref(false)
 const modelSetupPurpose = ref('')
 const modelSetupOpen = ref(false)
@@ -389,6 +391,7 @@ function handleAuthenticated(session: AuthSession) {
 
 function logout() {
   routeEpoch++
+  retrievalEvaluationProject.value = null
   conversationProject.value = null
   sourceProject.value = null
   workspaceReport.value = null
@@ -441,6 +444,7 @@ onMounted(() => {
       selectedProject.value = null; conversationProject.value = null; sourceProject.value = null
       workspaceReport.value = null
       diffProject.value = null; analysisProject.value = null; retrievalProject.value = null; aiReviewProject.value = null; evaluationProject.value = null
+      retrievalEvaluationProject.value = null
       pageData.value = { page: 1, size: 10, total: 0, pages: 0, items: [] }
       stopReviewStatusPolling()
     }
@@ -505,6 +509,7 @@ onUnmounted(() => {
         @run-review="runReviewWorkflow(selectedProject)"
         @refresh-review="refreshReviewWorkflow(selectedProject)"
         @evaluation="evaluationProject = selectedProject"
+        @retrieval-evaluation="retrievalEvaluationProject = selectedProject"
         @edit="openEdit(selectedProject)"
         @delete="removeProject(selectedProject)"
       />
@@ -626,6 +631,12 @@ onUnmounted(() => {
       :project-id="aiReviewProject?.id"
       :project-name="aiReviewProject?.name"
       @close="aiReviewProject = null"
+    />
+    <RetrievalEvaluationModal
+      :open="retrievalEvaluationProject !== null"
+      :project-id="retrievalEvaluationProject?.id"
+      :project-name="retrievalEvaluationProject?.name"
+      @close="retrievalEvaluationProject = null"
     />
     <ReviewEvaluationModal
       :open="evaluationProject !== null"

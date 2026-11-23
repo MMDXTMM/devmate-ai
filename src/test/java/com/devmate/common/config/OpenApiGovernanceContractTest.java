@@ -38,6 +38,20 @@ class OpenApiGovernanceContractTest {
     private ObjectMapper objectMapper;
 
     @Test
+    void retrievalEvaluationPublishesBudgetAndMetadataOnlyEvidence() throws Exception {
+        var root = objectMapper.readTree(mockMvc.perform(get("/v3/api-docs"))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString());
+        var schemas = root.path("components").path("schemas");
+        var budget = schemas.path("RunRetrievalEvaluationRequest").path("properties").path("tokenBudget");
+        assertThat(budget.path("minimum").asInt()).isEqualTo(100);
+        assertThat(budget.path("maximum").asInt()).isEqualTo(12000);
+        var hit = schemas.path("RetrievalEvaluationHitResponse").path("properties");
+        assertThat(hit.path("chunkId").path("type").asText()).isEqualTo("string");
+        assertThat(hit.has("excerpt")).isFalse();
+        assertThat(schemas.path("RetrievalEvaluationCaseResultResponse").path("properties").has("audit")).isTrue();
+    }
+
+    @Test
     void everyApiOperationHasBusinessSummaryAndMatchesSecurityAndIdRules() throws Exception {
         String json = mockMvc.perform(get("/v3/api-docs"))
                 .andExpect(status().isOk())

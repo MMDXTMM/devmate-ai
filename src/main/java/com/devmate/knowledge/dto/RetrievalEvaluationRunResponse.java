@@ -22,6 +22,7 @@ public record RetrievalEvaluationRunResponse(
         double meanReciprocalRank,
         LocalDateTime createdAt,
         LocalDateTime finishedAt,
-        List<RetrievalEvaluationCaseResultResponse> cases
+        List<RetrievalEvaluationCaseResultResponse> cases,
+        String datasetFingerprint
 ) {
 }

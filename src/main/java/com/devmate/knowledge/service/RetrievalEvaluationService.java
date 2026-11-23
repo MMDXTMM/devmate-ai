@@ -7,6 +7,8 @@ import com.devmate.knowledge.config.RetrievalProperties;
 import com.devmate.knowledge.dto.CreateRetrievalEvaluationCaseRequest;
 import com.devmate.knowledge.dto.RetrievalEvaluationCaseResponse;
 import com.devmate.knowledge.dto.RetrievalEvaluationCaseResultResponse;
+import com.devmate.knowledge.dto.RetrievalEvaluationAuditResponse;
+import com.devmate.knowledge.dto.RetrievalEvaluationHitResponse;
 import com.devmate.knowledge.dto.RetrievalEvaluationRunResponse;
 import com.devmate.knowledge.dto.RetrievalSearchResponse;
 import com.devmate.knowledge.entity.KnowledgeChunk;
@@ -35,6 +37,11 @@ import java.math.RoundingMode;
 import java.nio.file.Path;
 import java.nio.file.InvalidPathException;
 import java.time.LocalDateTime;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.Comparator;
+import java.util.HexFormat;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -121,6 +128,19 @@ public class RetrievalEvaluationService {
             String datasetVersion,
             RetrievalMode requestedMode
     ) {
+        return run(projectId, datasetVersion, requestedMode, null);
+    }
+
+    public RetrievalEvaluationRunResponse run(
+            Long projectId,
+            String datasetVersion,
+            RetrievalMode requestedMode,
+            Integer requestedBudget
+    ) {
+        int tokenBudget = requestedBudget == null ? properties.getDefaultTokenBudget() : requestedBudget;
+        if (tokenBudget < 100 || tokenBudget > 12000) {
+            throw new BusinessException(ErrorCode.INVALID_ARGUMENT, "Token预算必须在100到12000之间");
+        }
         RetrievalMode retrievalMode = requestedMode == null ? RetrievalMode.LEXICAL : requestedMode;
         ProjectResponse project = projectService.getProject(projectId);
         if (!StringUtils.hasText(project.currentRevision())) {
@@ -149,19 +169,25 @@ public class RetrievalEvaluationService {
                 results.add(new RetrievalEvaluationCaseResultResponse(
                         evaluationCase.getName(), evaluationCase.getQueryText(), evaluationCase.getTopK(),
                         false, 0, 0, 0.0, 0.0, 0.0,
-                        "预期文件或符号未在当前revision中建立索引"
+                        "预期文件或符号未在当前revision中建立索引",
+                        new RetrievalEvaluationAuditResponse(
+                                evaluationCase.getExpectedFilePath(), evaluationCase.getExpectedSymbolName(),
+                                tokenBudget, 0, retrievalService.configVersion(retrievalMode), "NOT_RUN",
+                                null, null, 0, false, false, 0, false, 0, List.of())
                 ));
                 continue;
             }
             resolvedCases++;
-            RetrievalSearchResponse response = retrievalService.search(projectId, new RetrievalSearchCommand(
+            long startedNanos = System.nanoTime();
+            RetrievalSearchResponse response = retrievalService.searchForEvaluation(projectId, new RetrievalSearchCommand(
                     evaluationCase.getQueryText(),
                     project.currentRevision(),
                     List.of(),
                     evaluationCase.getTopK(),
-                    properties.getDefaultTokenBudget(),
+                    tokenBudget,
                     retrievalMode
             ));
+            long elapsedMs = (System.nanoTime() - startedNanos) / 1_000_000;
             if (!retrievalMode.name().equals(response.executedMode())) {
                 throw new BusinessException(
                         ErrorCode.INVALID_ARGUMENT,
@@ -182,7 +208,8 @@ public class RetrievalEvaluationService {
             results.add(new RetrievalEvaluationCaseResultResponse(
                     evaluationCase.getName(), evaluationCase.getQueryText(), evaluationCase.getTopK(),
                     true, expectedIds.size(), relevantRetrieved, roundMetric(recall),
-                    roundMetric(precision), roundMetric(reciprocalRank), null
+                    roundMetric(precision), roundMetric(reciprocalRank), null,
+                    snapshot(evaluationCase, response, expectedIds, elapsedMs)
             ));
         }
         if (resolvedCases == 0) {
@@ -221,6 +248,7 @@ public class RetrievalEvaluationService {
                 .eq(RetrievalEvaluationRun::getProjectId, projectId)
                 .eq(RetrievalEvaluationRun::getDatasetVersion, datasetVersion.trim())
                 .orderByDesc(RetrievalEvaluationRun::getCreatedAt)
+                .orderByDesc(RetrievalEvaluationRun::getId)
                 .last("LIMIT 1"));
         if (run == null) {
             throw new BusinessException(ErrorCode.RESOURCE_NOT_FOUND, "该评测集暂无运行记录");
@@ -279,6 +307,43 @@ public class RetrievalEvaluationService {
             }
         }
         return 0.0;
+    }
+
+    private RetrievalEvaluationAuditResponse snapshot(
+            RetrievalEvaluationCase evaluationCase,
+            RetrievalSearchResponse response,
+            Set<Long> expectedIds,
+            long elapsedMs
+    ) {
+        List<RetrievalEvaluationHitResponse> hits = new ArrayList<>();
+        for (var hit : response.hits()) {
+            hits.add(new RetrievalEvaluationHitResponse(
+                    hits.size() + 1, hit.chunkId(), hit.filePath(), hit.symbolName(),
+                    hit.startLine(), hit.endLine(), hit.score(), expectedIds.contains(hit.chunkId())));
+        }
+        return new RetrievalEvaluationAuditResponse(
+                evaluationCase.getExpectedFilePath(), evaluationCase.getExpectedSymbolName(),
+                response.tokenBudget(), response.usedTokens(), response.configVersion(), response.executedMode(),
+                response.embeddingProvider(), response.embeddingModel(), response.candidateCount(),
+                response.candidateLimitReached(), response.referenceLimitReached(),
+                response.vectorCandidateCount(), response.vectorLimitReached(), elapsedMs, List.copyOf(hits));
+    }
+
+    private String datasetFingerprint(List<RetrievalEvaluationCaseResultResponse> results) {
+        if (results.isEmpty() || results.stream().anyMatch(result -> result.audit() == null)) {
+            return null; // Historical results lack the saved expected answers needed for a trustworthy digest.
+        }
+        var definitions = results.stream().sorted(Comparator.comparing(RetrievalEvaluationCaseResultResponse::name))
+                .map(result -> List.of(result.name(), result.query(), result.topK(),
+                        result.audit().expectedFilePath(),
+                        result.audit().expectedSymbolName() == null ? "" : result.audit().expectedSymbolName()))
+                .toList();
+        try {
+            byte[] canonical = objectMapper.writeValueAsString(definitions).getBytes(StandardCharsets.UTF_8);
+            return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(canonical));
+        } catch (JsonProcessingException | NoSuchAlgorithmException exception) {
+            throw new IllegalStateException("生成评测集指纹失败", exception);
+        }
     }
 
     private void requireProject(Long projectId) {
@@ -340,7 +405,7 @@ public class RetrievalEvaluationService {
                 run.getResolvedCases(), run.getRecallAtK().doubleValue(),
                 run.getPrecisionAtK().doubleValue(), run.getHitRateAtK().doubleValue(),
                 run.getMeanReciprocalRank().doubleValue(), run.getCreatedAt(),
-                run.getFinishedAt(), results
+                run.getFinishedAt(), results, datasetFingerprint(results)
         );
     }
 }

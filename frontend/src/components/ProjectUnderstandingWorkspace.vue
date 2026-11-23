@@ -28,6 +28,7 @@ const emit = defineEmits<{
   runReview: []
   refreshReview: []
   evaluation: []
+  retrievalEvaluation: []
   edit: []
   delete: []
 }>()
@@ -273,6 +274,7 @@ watch(
 
         <div class="advanced-actions">
           <button type="button" @click="emit('search', '')"><b>搜索代码证据</b><small>直接使用 Hybrid RAG 检索</small></button>
+          <button type="button" @click="emit('retrievalEvaluation')"><b>检索评测</b><small>用固定问题检验代码定位效果</small></button>
           <button type="button" @click="emit('diff')"><b>变更范围</b><small>查看最新 Git Diff 覆盖</small></button>
           <button v-if="supportsJavaReview" type="button" @click="emit('staticAnalysis')"><b>静态检查</b><small>检查确定性代码问题</small></button>
           <button v-if="supportsJavaReview" type="button" @click="emit('review')"><b>最近审查报告</b><small>读取已保存的结构化结果</small></button>

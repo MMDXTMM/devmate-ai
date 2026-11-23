@@ -75,6 +75,14 @@ export DEVMATE_OPENAPI_ENABLED=false
 
 Swagger UI 只用于查看和调试契约，不证明接口已经通过授权、并发、事务或真实数据库验收。API Key、JWT、私有仓库地址和真实源码不得写入示例、测试快照或提交记录。
 
+## 检索评测证据快照兼容扩展（2026-11-23）
+
+- `POST /api/projects/{projectId}/retrieval/evaluation-runs` 新增可选整数 `tokenBudget`，100～12000；省略沿用服务器默认，模式省略仍为 LEXICAL。
+- `RetrievalEvaluationRunResponse` 新增可空 `datasetFingerprint`。每题结果新增可空 `audit`，保存运行时预期路径/符号、实际模式/配置、预算、耗时、Embedding 配置及覆盖上限、按排名的元数据证据；`hits[].chunkId` 为字符串，不含 excerpt。
+- 新运行沿用原 `result_json` 数组扩展，不修改旧迁移；历史缺失 audit/指纹时保持空，不伪造运行条件。用例定义的后续变化不会改写已保存快照。
+- 固定评测跳过用户导览主题种子；预期未解析不进指标均值，全部未解析或模式降级返回400且不新增成功行。错误、认证、成员授权及重复用例409约定保持一致。
+- 页面仅查看最新一次，导出在浏览器按白名单生成，无新增下载接口。详细字段、输入输出、失败路径和验证见 [检索评测说明](RETRIEVAL_EVALUATION_GUIDE.md)。
+
 
 ## 账户模型配置兼容扩展（2026-11-12）
 
