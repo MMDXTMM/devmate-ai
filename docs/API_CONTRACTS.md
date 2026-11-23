@@ -81,7 +81,7 @@ Swagger UI 只用于查看和调试契约，不证明接口已经通过授权、
 - `RetrievalEvaluationRunResponse` 新增可空 `datasetFingerprint`。每题结果新增可空 `audit`，保存运行时预期路径/符号、实际模式/配置、预算、耗时、Embedding 配置及覆盖上限、按排名的元数据证据；`hits[].chunkId` 为字符串，不含 excerpt。
 - 新运行沿用原 `result_json` 数组扩展，不修改旧迁移；历史缺失 audit/指纹时保持空，不伪造运行条件。用例定义的后续变化不会改写已保存快照。
 - 固定评测跳过用户导览主题种子；预期未解析不进指标均值，全部未解析或模式降级返回400且不新增成功行。错误、认证、成员授权及重复用例409约定保持一致。
-- 页面仅查看最新一次，导出在浏览器按白名单生成，无新增下载接口。详细字段、输入输出、失败路径和验证见 [检索评测说明](RETRIEVAL_EVALUATION_GUIDE.md)。
+- 页面支持分页历史和指定运行快照，导出在浏览器按白名单生成，无新增下载接口。详细字段、输入输出、失败路径和验证见 [检索评测说明](RETRIEVAL_EVALUATION_GUIDE.md)。
 
 
 ## 账户模型配置兼容扩展（2026-11-12）
@@ -151,3 +151,10 @@ GET /api/model-connections 新增 protocol、allowedBaseUrls；baseUrl 为账户
 ### 2026-11-17：聊天按需取证兼容扩展
 
 项目聊天SSE增加可选`context`事件，含`actions[{tool,status,evidenceCount}]`、`warnings:string[]`、`memoryUsed:boolean`。完成/历史消息增加可选同名对象，不改变原字段或URL；旧客户端可忽略。工具执行只支持search_code/read_code/related_code，账号、项目、revision从会话固定；非法或越权读取被拒绝，不返回目标内容。工具参数/完整输出不写入审计，过程展示为宿主摘要。达到预算或取证失败时带覆盖提示继续回答，最终模型失败仍走原FAILED协议。详情见CONTEXT_RESEARCH_IMPROVEMENTS.md。
+
+
+## 检索评测历史（2026-11-23）
+
+- `GET /api/projects/{projectId}/retrieval/evaluation-runs`：必填datasetVersion（1–64字符），page默认1且>=1，size默认10且1–50；统一PageResponse，按createdAt/id倒序，仅摘要，不含cases/resultJson。
+- `GET /api/projects/{projectId}/retrieval/evaluation-runs/{runId}`：返回原RunResponse快照，ID为字符串。先授权项目，再按项目和runId读取；不存在或跨项目404。
+- 未登录401、项目越权403、参数400；原latest与POST保持兼容，不调用模型、不改变状态，无数据库迁移。实时分页在新增后重新读第一页；非冻结快照。

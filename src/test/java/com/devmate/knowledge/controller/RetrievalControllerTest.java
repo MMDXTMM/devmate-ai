@@ -271,6 +271,60 @@ class RetrievalControllerTest {
     }
 
     @Test
+    void paginatesHistoryAndReadsOnlyTheRequestedProjectsSnapshot() throws Exception {
+        var old = insertHistoryRun(project.getId(), "history-v1", "first");
+        var latest = insertHistoryRun(project.getId(), "history-v1", "second");
+        insertHistoryRun(project.getId(), "other-dataset", "excluded");
+        Project other = insertProject("history-other", REVISION);
+        var foreign = insertHistoryRun(other.getId(), "history-v1", "secret");
+        String base = "/api/projects/" + project.getId() + "/retrieval/evaluation-runs";
+        mockMvc.perform(get(base).param("datasetVersion", "history-v1").param("size", "1"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.total").value(2))
+                .andExpect(jsonPath("$.data.pages").value(2))
+                .andExpect(jsonPath("$.data.items", hasSize(1)))
+                .andExpect(jsonPath("$.data.items[0].id").value(latest.getId().toString()))
+                .andExpect(jsonPath("$.data.items[0].cases").doesNotExist())
+                .andExpect(jsonPath("$.data.items[0].resultJson").doesNotExist());
+        mockMvc.perform(get(base).param("datasetVersion", "history-v1").param("size", "1").param("page", "2"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.items[0].id").value(old.getId().toString()));
+        mockMvc.perform(get(base).param("datasetVersion", "empty"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.data.total").value(0));
+        mockMvc.perform(get(base + "/" + old.getId()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.id").value(old.getId().toString()))
+                .andExpect(jsonPath("$.data.cases[0].name").value("first"))
+                .andExpect(jsonPath("$.data.cases[0].audit").doesNotExist())
+                .andExpect(jsonPath("$.data.datasetFingerprint").doesNotExist());
+        mockMvc.perform(get(base + "/" + foreign.getId())).andExpect(status().isNotFound());
+        mockMvc.perform(get(base + "/1")).andExpect(status().isNotFound());
+        mockMvc.perform(get(base + "/0")).andExpect(status().isBadRequest());
+        for (String size : List.of("0", "51")) {
+            mockMvc.perform(get(base).param("datasetVersion", "history-v1").param("size", size))
+                    .andExpect(status().isBadRequest());
+        }
+        mockMvc.perform(get(base).param("datasetVersion", " ")).andExpect(status().isBadRequest());
+        mockMvc.perform(get(base).param("datasetVersion", "v1").param("page", "0"))
+                .andExpect(status().isBadRequest());
+    }
+
+    private com.devmate.knowledge.entity.RetrievalEvaluationRun insertHistoryRun(Long projectId, String dataset, String name) {
+        var run = new com.devmate.knowledge.entity.RetrievalEvaluationRun();
+        run.setProjectId(projectId); run.setRevision(REVISION); run.setDatasetVersion(dataset);
+        run.setRetrievalConfigVersion("lexical-graph-v1"); run.setRetrievalMode("LEXICAL"); run.setStatus("SUCCEEDED");
+        run.setTotalCases(1); run.setResolvedCases(1);
+        run.setRecallAtK(java.math.BigDecimal.ONE); run.setPrecisionAtK(java.math.BigDecimal.ONE);
+        run.setHitRateAtK(java.math.BigDecimal.ONE); run.setMeanReciprocalRank(java.math.BigDecimal.ONE);
+        run.setResultJson("[{\"name\":\"" + name + "\",\"query\":\"order\",\"topK\":3,\"expectationResolved\":true,"
+                + "\"expectedCount\":1,\"relevantRetrieved\":1,\"recallAtK\":1,\"precisionAtK\":0.333333,\"reciprocalRank\":1}]");
+        var sameTime = LocalDateTime.of(2026, 11, 23, 12, 0);
+        run.setCreatedAt(sameTime); run.setStartedAt(sameTime); run.setFinishedAt(sameTime);
+        evaluationRunMapper.insert(run);
+        return run;
+    }
+
+    @Test
     void validatesEvaluationBudgetAndRetainsLegacyResultWithoutInventingAudit() throws Exception {
         for (int budget : List.of(99, 12001)) {
             mockMvc.perform(post("/api/projects/{projectId}/retrieval/evaluation-runs", project.getId())

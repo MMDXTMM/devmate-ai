@@ -13,6 +13,7 @@ function mountModal() {
 }
 beforeEach(() => {
   vi.spyOn(api, 'listCases').mockResolvedValue([])
+  vi.spyOn(api, 'history').mockResolvedValue({ page: 1, size: 10, total: 0, pages: 0, items: [] })
   vi.spyOn(api, 'latest').mockRejectedValue(new ApiError('无历史', 40400, 404))
 })
 afterEach(() => { wrapper?.unmount(); wrapper = undefined })
@@ -89,6 +90,44 @@ describe('RetrievalEvaluationModal', () => {
     expect(view.find('.results').exists()).toBe(false)
     expect(view.find('.run-row').exists()).toBe(false)
     expect(view.text()).toContain('读取 / 新建题集')
+  })
+
+  it('reads a selected historical snapshot and keeps it when another read fails', async () => {
+    const latest = retrievalRunFixture()
+    const old = { ...retrievalRunFixture(), id: '9007199254740990', retrievalMode: 'HYBRID' as const }
+    vi.mocked(api.latest).mockResolvedValue(latest)
+    vi.mocked(api.history).mockResolvedValue({ page: 1, size: 10, total: 2, pages: 1, items: [latest, old] })
+    const detail = vi.spyOn(api, 'detail').mockResolvedValue(old)
+    const view = mountModal()
+    await flushPromises()
+    await view.get(`[data-run-id="${old.id}"]`).trigger('click')
+    await flushPromises()
+    expect(detail).toHaveBeenCalledWith('1', old.id)
+    expect(view.get('.results').text()).toContain('实际模式：HYBRID')
+    detail.mockRejectedValueOnce(new ApiError('读取失败', 50000))
+    await view.get(`[data-run-id="${latest.id}"]`).trigger('click')
+    await flushPromises()
+    expect(view.get('[role="alert"]').text()).toContain('读取失败')
+    expect(view.get('.results').text()).toContain('实际模式：HYBRID')
+  })
+
+  it('loads another history page and ignores detail completion after closing', async () => {
+    const old = { ...retrievalRunFixture(), id: '9007199254740990' }
+    vi.mocked(api.history).mockResolvedValue({ page: 1, size: 10, total: 11, pages: 2, items: [old] })
+    let finish!: (value: RetrievalEvaluationRun) => void
+    vi.spyOn(api, 'detail').mockReturnValue(new Promise(resolve => { finish = resolve }))
+    const view = mountModal()
+    await flushPromises()
+    await view.get('.history-pagination button:last-child').trigger('click')
+    await flushPromises()
+    expect(api.history).toHaveBeenLastCalledWith('1', 'understanding-v1', 2)
+    await view.get(`[data-run-id="${old.id}"]`).trigger('click')
+    await view.setProps({ open: false })
+    await view.setProps({ open: true })
+    await flushPromises()
+    finish(old)
+    await flushPromises()
+    expect(view.find('.results').exists()).toBe(false)
   })
 
   it('explains legacy results and emits close on Escape', async () => {

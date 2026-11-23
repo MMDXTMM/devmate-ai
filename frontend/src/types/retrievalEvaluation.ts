@@ -76,3 +76,13 @@ export interface RetrievalEvaluationRun {
   cases: RetrievalEvaluationCaseResult[]
   datasetFingerprint?: string | null
 }
+
+export type RetrievalEvaluationRunSummary = Omit<RetrievalEvaluationRun, 'projectId' | 'datasetVersion' | 'cases' | 'datasetFingerprint'>
+
+export interface RetrievalEvaluationHistory {
+  page: number
+  size: number
+  total: number
+  pages: number
+  items: RetrievalEvaluationRunSummary[]
+}

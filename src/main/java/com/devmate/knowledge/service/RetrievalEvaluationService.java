@@ -1,6 +1,9 @@
 package com.devmate.knowledge.service;
 
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.devmate.common.api.PageResponse;
+import com.devmate.knowledge.dto.RetrievalEvaluationRunSummaryResponse;
 import com.devmate.common.error.BusinessException;
 import com.devmate.common.error.ErrorCode;
 import com.devmate.knowledge.config.RetrievalProperties;
@@ -252,6 +255,39 @@ public class RetrievalEvaluationService {
                 .last("LIMIT 1"));
         if (run == null) {
             throw new BusinessException(ErrorCode.RESOURCE_NOT_FOUND, "该评测集暂无运行记录");
+        }
+        return toResponse(run, readResults(run.getResultJson()));
+    }
+
+    @Transactional(readOnly = true)
+    public PageResponse<RetrievalEvaluationRunSummaryResponse> history(
+            Long projectId, String datasetVersion, int page, int size
+    ) {
+        requireProject(projectId);
+        if (!StringUtils.hasText(datasetVersion) || datasetVersion.trim().length() > 64
+                || page < 1 || size < 1 || size > 50) {
+            throw new BusinessException(ErrorCode.INVALID_ARGUMENT, "请提供有效题集、正整数页码和1到50的每页数量");
+        }
+        var query = Wrappers.lambdaQuery(RetrievalEvaluationRun.class)
+                .select(RetrievalEvaluationRun.class, field -> !"result_json".equals(field.getColumn())
+                        && !"error_message".equals(field.getColumn()))
+                .eq(RetrievalEvaluationRun::getProjectId, projectId)
+                .eq(RetrievalEvaluationRun::getDatasetVersion, datasetVersion.trim())
+                .orderByDesc(RetrievalEvaluationRun::getCreatedAt)
+                .orderByDesc(RetrievalEvaluationRun::getId);
+        var result = runMapper.selectPage(new Page<>(page, size), query);
+        return new PageResponse<>(result.getCurrent(), result.getSize(), result.getTotal(), result.getPages(),
+                result.getRecords().stream().map(RetrievalEvaluationRunSummaryResponse::from).toList());
+    }
+
+    @Transactional(readOnly = true)
+    public RetrievalEvaluationRunResponse detail(Long projectId, Long runId) {
+        requireProject(projectId);
+        RetrievalEvaluationRun run = runMapper.selectOne(Wrappers.lambdaQuery(RetrievalEvaluationRun.class)
+                .eq(RetrievalEvaluationRun::getProjectId, projectId)
+                .eq(RetrievalEvaluationRun::getId, runId));
+        if (run == null) {
+            throw new BusinessException(ErrorCode.RESOURCE_NOT_FOUND, "该项目下没有这条评测记录");
         }
         return toResponse(run, readResults(run.getResultJson()));
     }

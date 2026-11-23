@@ -1,6 +1,10 @@
 package com.devmate.knowledge.controller;
 
 import com.devmate.common.api.ApiResponse;
+import com.devmate.common.api.PageResponse;
+import com.devmate.knowledge.dto.RetrievalEvaluationRunSummaryResponse;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import com.devmate.knowledge.dto.CreateRetrievalEvaluationCaseRequest;
 import com.devmate.knowledge.dto.RetrievalEvaluationCaseResponse;
 import com.devmate.knowledge.dto.RetrievalEvaluationRunResponse;
@@ -67,6 +71,26 @@ public class RetrievalEvaluationController {
                 request.retrievalMode(),
                 request.tokenBudget()
         ));
+    }
+
+    @GetMapping("/evaluation-runs")
+    @Operation(summary = "分页查询检索评测历史", description = "按创建时间和ID倒序，仅返回摘要；不执行检索或调用模型。")
+    public ApiResponse<PageResponse<RetrievalEvaluationRunSummaryResponse>> history(
+            @Positive(message = "项目ID必须大于0") @PathVariable Long projectId,
+            @NotBlank(message = "评测集版本不能为空") @Size(max = 64) @RequestParam String datasetVersion,
+            @Min(1) @RequestParam(defaultValue = "1") int page,
+            @Min(1) @Max(50) @RequestParam(defaultValue = "10") int size
+    ) {
+        return ApiResponse.success(evaluationService.history(projectId, datasetVersion, page, size));
+    }
+
+    @GetMapping("/evaluation-runs/{runId}")
+    @Operation(summary = "读取指定检索评测快照", description = "先检查项目权限，再读取该项目下的历史；不根据当前题集重算。缺失或跨项目记录返回404。")
+    public ApiResponse<RetrievalEvaluationRunResponse> detail(
+            @Positive(message = "项目ID必须大于0") @PathVariable Long projectId,
+            @Positive(message = "运行ID必须大于0") @PathVariable Long runId
+    ) {
+        return ApiResponse.success(evaluationService.detail(projectId, runId));
     }
 
     @GetMapping("/evaluation-runs/latest")

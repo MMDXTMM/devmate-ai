@@ -45,6 +45,9 @@ class OpenApiGovernanceContractTest {
         var budget = schemas.path("RunRetrievalEvaluationRequest").path("properties").path("tokenBudget");
         assertThat(budget.path("minimum").asInt()).isEqualTo(100);
         assertThat(budget.path("maximum").asInt()).isEqualTo(12000);
+        assertThat(root.path("paths").path("/api/projects/{projectId}/retrieval/evaluation-runs/{runId}").has("get")).isTrue();
+        assertThat(schemas.path("RetrievalEvaluationRunSummaryResponse").path("properties").path("id").path("type").asText()).isEqualTo("string");
+        assertThat(schemas.path("RetrievalEvaluationRunSummaryResponse").path("properties").has("cases")).isFalse();
         var hit = schemas.path("RetrievalEvaluationHitResponse").path("properties");
         assertThat(hit.path("chunkId").path("type").asText()).isEqualTo("string");
         assertThat(hit.has("excerpt")).isFalse();

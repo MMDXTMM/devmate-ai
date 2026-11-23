@@ -152,6 +152,9 @@ class AuthenticationAndProjectAccessTest {
                 .param("datasetVersion", "v1"), bobToken);
         expectForbidden(get("/api/projects/{id}/retrieval/evaluation-runs/latest", projectId)
                 .param("datasetVersion", "v1"), bobToken);
+        expectForbidden(get("/api/projects/{id}/retrieval/evaluation-runs", projectId)
+                .param("datasetVersion", "v1"), bobToken);
+        expectForbidden(get("/api/projects/{id}/retrieval/evaluation-runs/1", projectId), bobToken);
         expectForbidden(post("/api/projects/{id}/retrieval/evaluation-runs", projectId)
                 .contentType(MediaType.APPLICATION_JSON).content("{\"datasetVersion\":\"v1\",\"tokenBudget\":500}"), bobToken);
         expectForbidden(post("/api/projects/{id}/retrieval/evaluation-cases", projectId)

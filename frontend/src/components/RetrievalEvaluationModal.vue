@@ -4,7 +4,7 @@ import { useModalFocus } from '../composables/useModalFocus'
 import { ApiError } from '../services/apiClient'
 import { retrievalEvaluationApi as api } from '../services/retrievalEvaluationApi'
 import type { RetrievalMode } from '../types/project'
-import type { RetrievalEvaluationCase, RetrievalEvaluationRun } from '../types/retrievalEvaluation'
+import type { RetrievalEvaluationCase, RetrievalEvaluationRun, RetrievalEvaluationHistory } from '../types/retrievalEvaluation'
 import { downloadEvaluation } from '../utils/retrievalEvaluationExport'
 
 const props = defineProps<{ open: boolean; projectId?: string; projectName?: string }>()
@@ -15,6 +15,7 @@ const loadedVersion = ref('')
 const caseEditorOpen = ref(true)
 const cases = ref<RetrievalEvaluationCase[]>([])
 const result = ref<RetrievalEvaluationRun | null>(null)
+const history = ref<RetrievalEvaluationHistory | null>(null)
 const mode = ref<RetrievalMode>('LEXICAL')
 const tokenBudget = ref(4000)
 const loading = ref(false)
@@ -31,7 +32,7 @@ function current(ticket: number) { return props.open && ticket === epoch }
 function message(error: unknown, fallback: string) { return error instanceof ApiError ? error.message : fallback }
 function clearDataset() {
   epoch++
-  cases.value = []; result.value = null; loadedVersion.value = ''
+  cases.value = []; result.value = null; history.value = null; loadedVersion.value = ''
   loading.value = false; saving.value = false; running.value = false
   errorMessage.value = ''; successMessage.value = ''
 }
@@ -43,18 +44,41 @@ async function loadDataset() {
   const ticket = epoch
   loading.value = true
   try {
-    const [items, latest] = await Promise.all([
+    const [items, latest, savedHistory] = await Promise.all([
       api.listCases(props.projectId, version),
       api.latest(props.projectId, version).catch(error => {
         if (error instanceof ApiError && error.code === 40400) return null
         throw error
       }),
+      api.history(props.projectId, version),
     ])
     if (!current(ticket)) return
-    cases.value = items; result.value = latest; loadedVersion.value = version
+    cases.value = items; result.value = latest; history.value = savedHistory; loadedVersion.value = version
     caseEditorOpen.value = items.length === 0
   } catch (error) {
     if (current(ticket)) errorMessage.value = message(error, '读取检索评测失败，请重试')
+  } finally { if (current(ticket)) loading.value = false }
+}
+async function loadHistory(page: number) {
+  if (!props.projectId || !ready.value || busy.value) return
+  const ticket = epoch
+  loading.value = true; errorMessage.value = ''
+  try {
+    const saved = await api.history(props.projectId, loadedVersion.value, page)
+    if (current(ticket)) history.value = saved
+  } catch (error) {
+    if (current(ticket)) errorMessage.value = message(error, '读取历史失败，请重试')
+  } finally { if (current(ticket)) loading.value = false }
+}
+async function selectRun(runId: string) {
+  if (!props.projectId || !ready.value || busy.value || result.value?.id === runId) return
+  const ticket = epoch
+  loading.value = true; errorMessage.value = ''; successMessage.value = ''
+  try {
+    const saved = await api.detail(props.projectId, runId)
+    if (current(ticket)) result.value = saved
+  } catch (error) {
+    if (current(ticket)) errorMessage.value = message(error, '读取评测快照失败，当前结果已保留')
   } finally { if (current(ticket)) loading.value = false }
 }
 async function saveCase() {
@@ -89,6 +113,12 @@ async function runEvaluation() {
     const run = await api.run(props.projectId, loadedVersion.value, mode.value, tokenBudget.value)
     if (!current(ticket)) return
     result.value = run; successMessage.value = '检索评测完成，结果已保存。'
+    try {
+      const saved = await api.history(props.projectId, loadedVersion.value)
+      if (current(ticket)) history.value = saved
+    } catch {
+      if (current(ticket)) errorMessage.value = '本次评测已保存，历史列表刷新失败，可重新读取题集。'
+    }
   } catch (error) {
     if (current(ticket)) errorMessage.value = message(error, '执行失败，请检查源码索引和所选模式是否就绪')
   } finally { if (current(ticket)) running.value = false }
@@ -148,8 +178,20 @@ const metrics = computed(() => result.value ? [
             <p v-if="!cases.length" class="empty-state">还没有用例，请先保存至少一个问题及预期文件。</p>
           </section>
         </template>
+        <section v-if="ready && history" class="history-section">
+          <h3>3. 选择已保存的实验</h3>
+          <p class="muted">共 {{ history.total }} 次。选择一行查看当时的题目和结果，再导出进行对照。</p>
+          <p v-if="!history.items.length" class="muted">暂无已保存的评测。</p>
+          <ul class="history-list"><li v-for="item in history.items" :key="item.id">
+            <button type="button" :disabled="busy" :aria-pressed="result?.id === item.id" :data-run-id="item.id" @click="selectRun(item.id)">
+              <span>{{ item.retrievalMode }} · {{ item.createdAt }}<small>{{ item.revision.slice(0, 12) }} · 有效 {{ item.resolvedCases }}/{{ item.totalCases }} 题 · MRR {{ item.meanReciprocalRank.toFixed(3) }}</small></span>
+              <b>{{ result?.id === item.id ? '正在查看' : '查看快照' }}</b>
+            </button>
+          </li></ul>
+          <div v-if="history.pages > 1" class="history-pagination"><button type="button" class="button secondary" :disabled="busy || history.page <= 1" @click="loadHistory(history.page - 1)">上一页</button><span>{{ history.page }} / {{ history.pages }}</span><button type="button" class="button secondary" :disabled="busy || history.page >= history.pages" @click="loadHistory(history.page + 1)">下一页</button></div>
+        </section>
         <section v-if="result" class="results" data-testid="evaluation-result">
-          <div class="result-heading"><h3>3. 最近一次已保存的结果</h3><div><button class="button secondary" type="button" @click="downloadEvaluation(result, 'json')">导出 JSON</button><button class="button secondary" type="button" @click="downloadEvaluation(result, 'md')">导出 Markdown</button></div></div>
+          <div class="result-heading"><h3>已选择的评测快照</h3><div><button class="button secondary" type="button" @click="downloadEvaluation(result, 'json')">导出 JSON</button><button class="button secondary" type="button" @click="downloadEvaluation(result, 'md')">导出 Markdown</button></div></div>
           <p class="muted">以下来自这次运行的快照，可能与上面的当前题集或设置不同。</p>
           <div class="run-meta"><span>实际模式：{{ result.retrievalMode }}</span><span>预期可解析：{{ result.resolvedCases }} / {{ result.totalCases }} 题</span><span>配置：{{ result.retrievalConfigVersion }}</span><span>完成时间：{{ result.finishedAt || result.createdAt }}</span></div>
           <p class="version-line">源码版本 <code>{{ result.revision }}</code><br>题集 SHA-256 <code>{{ result.datasetFingerprint || '历史记录缺少预期答案快照' }}</code></p>
@@ -219,6 +261,14 @@ th, td { border-bottom: 1px solid #e4ebe7; padding: 10px 8px; vertical-align: to
 td:nth-child(2) { overflow-wrap: anywhere; min-width: 150px; }
 td small { display: block; margin-top: 4px; color: #677b72; }
 .export-hint { margin-bottom: 0; }
+.history-section { margin-top: 20px; }
+.history-list { list-style: none; padding: 0; display: grid; gap: 8px; }
+.history-list button { width: 100%; display: flex; justify-content: space-between; gap: 12px; align-items: center; text-align: left; padding: 12px; border: 1px solid #dce7e0; border-radius: 9px; background: white; color: inherit; cursor: pointer; font: inherit; font-size: 13px; }
+.history-list button[aria-pressed="true"] { border-color: #468164; background: #f1f7f3; }
+.history-list button:disabled { cursor: wait; opacity: .7; }
+.history-list small { display: block; color: #677b72; margin-top: 6px; overflow-wrap: anywhere; }
+.history-list b { flex-shrink: 0; font-size: 12px; }
+.history-pagination { display: flex; align-items: center; justify-content: flex-end; gap: 12px; font-size: 13px; }
 @media (max-width: 640px) {
   .evaluation-content { padding: 16px 12px; }
   .modal-header { padding: 18px 16px; }
