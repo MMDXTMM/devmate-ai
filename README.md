@@ -244,3 +244,8 @@ cp src/main/resources/application-local.yml.example \
 - [项目决策与变更日志](docs/PROJECT_LOG.md)
 - [架构决策记录](docs/ARCHITECTURE_DECISIONS.md)
 - [Codex 跨账号开发交接](docs/CODEX_HANDOFF.md)
+
+
+### 软件工程毕业论文材料
+
+[交付与证据矩阵](docs/THESIS_DELIVERY_PLAN.md)固定研究范围和阶段检查点；[论文初稿与构建说明](thesis/README.md)提供可编辑Word、Markdown及架构图；[公开仓库定位案例](benchmarks/retrieval/README.md)包含固定题集、6次真实运行和指标复算。单仓库案例保留中文业务题失败，不代表普遍准确率或初学者效率；真实语义模型与真人任务研究尚未开展。
