@@ -1,0 +1,21 @@
+{
+  "datasetVersion": "itsdangerous-location-v1",
+  "repository": "https://github.com/pallets/itsdangerous",
+  "revision": "672971d66a2ef9f85151e53283113f33d642dabd",
+  "annotation": "Source locations checked against the pinned implementation; file-level relevance, not complete answer correctness. Agent-authored labels require student review before final submission.",
+  "cases": [
+    {"name":"P01-encode","query":"base64_encode","expectedFilePath":"src/itsdangerous/encoding.py","topK":3,"group":"identifier"},
+    {"name":"P02-decode","query":"base64_decode","expectedFilePath":"src/itsdangerous/encoding.py","topK":3,"group":"identifier"},
+    {"name":"P03-key","query":"Signer derive_key secret_key","expectedFilePath":"src/itsdangerous/signer.py","topK":3,"group":"identifier"},
+    {"name":"P04-age","query":"TimestampSigner max_age SignatureExpired","expectedFilePath":"src/itsdangerous/timed.py","topK":3,"group":"identifier"},
+    {"name":"P05-fallback","query":"Serializer iter_unsigners fallback_signers","expectedFilePath":"src/itsdangerous/serializer.py","topK":3,"group":"identifier"},
+    {"name":"P06-uncompress","query":"URLSafeSerializerMixin zlib decompress","expectedFilePath":"src/itsdangerous/url_safe.py","topK":3,"group":"identifier"},
+    {"name":"P07-error-cn","query":"签名验证失败时抛出的异常在哪里定义？","expectedFilePath":"src/itsdangerous/exc.py","topK":3,"group":"business-cn"},
+    {"name":"P08-age-cn","query":"带时间戳的令牌如何检查是否过期？","expectedFilePath":"src/itsdangerous/timed.py","topK":3,"group":"business-cn"},
+    {"name":"P09-dumps-cn","query":"对象序列化并附加签名在哪里实现？","expectedFilePath":"src/itsdangerous/serializer.py","topK":3,"group":"business-cn"},
+    {"name":"P10-json-cn","query":"JSON 序列化采用哪些默认选项？","expectedFilePath":"src/itsdangerous/_json.py","topK":3,"group":"business-cn"},
+    {"name":"P11-compress","query":"URLSafeSerializerMixin dump_payload compress","expectedFilePath":"src/itsdangerous/url_safe.py","topK":3,"group":"identifier"},
+    {"name":"P12-bytes","query":"want_bytes UTF-8 bytes","expectedFilePath":"src/itsdangerous/encoding.py","topK":3,"group":"identifier"},
+    {"name":"C01-missing","query":"deliberately missing control file","expectedFilePath":"src/itsdangerous/__missing_control__.py","topK":3,"group":"invalid-control"}
+  ]
+}

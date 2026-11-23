@@ -1,0 +1,3847 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-11-23T15:10:12.249Z",
+  "appCommit": "eb68a9f",
+  "environment": {
+    "node": "v26.3.0",
+    "platform": "darwin",
+    "architecture": "arm64"
+  },
+  "datasetFileSha256": "acea60502462ea67dbb5cd30ce2763b7e94a0ff938c5926224abf85aaf92b20c",
+  "repository": "https://github.com/pallets/itsdangerous",
+  "revision": "672971d66a2ef9f85151e53283113f33d642dabd",
+  "retrievalMode": "LEXICAL",
+  "semanticEmbeddingUsed": false,
+  "answerGenerationUsed": false,
+  "protocol": "Two fixed budgets, three sequential repeats each; no warmup discarded; one public Python repository; not a semantic-model or user-study comparison.",
+  "runs": [
+    {
+      "budget": 800,
+      "repeat": 1,
+      "run": {
+        "id": "2124883208821575682",
+        "projectId": "2124882024677281793",
+        "revision": "672971d66a2ef9f85151e53283113f33d642dabd",
+        "datasetVersion": "itsdangerous-location-v1",
+        "retrievalConfigVersion": "lexical-graph-v3",
+        "retrievalMode": "LEXICAL",
+        "status": "SUCCEEDED",
+        "totalCases": 13,
+        "resolvedCases": 12,
+        "recallAtK": 0.482738,
+        "precisionAtK": 0.277778,
+        "hitRateAtK": 0.75,
+        "meanReciprocalRank": 0.75,
+        "createdAt": "2026-11-23T23:10:09.587374",
+        "finishedAt": "2026-11-23T23:10:10.061852",
+        "cases": [
+          {
+            "name": "P01-encode",
+            "query": "base64_encode",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 1,
+            "relevantRetrieved": 1,
+            "recallAtK": 1,
+            "precisionAtK": 0.333333,
+            "reciprocalRank": 1,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/encoding.py",
+              "tokenBudget": 800,
+              "usedTokens": 769,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 16,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 19,
+              "hits": [
+                {
+                  "rank": 1,
+                  "chunkId": "2124882038703034369",
+                  "filePath": "src/itsdangerous/encoding.py",
+                  "symbolName": "src/itsdangerous/encoding.py:1",
+                  "startLine": 12,
+                  "endLine": 38,
+                  "score": 237.917,
+                  "relevant": true
+                },
+                {
+                  "rank": 2,
+                  "chunkId": "2124882037990002689",
+                  "filePath": "tests/test_itsdangerous/test_encoding.py",
+                  "symbolName": "tests/test_itsdangerous/test_encoding.py:1",
+                  "startLine": 14,
+                  "endLine": 38,
+                  "score": 56.048,
+                  "relevant": false
+                },
+                {
+                  "rank": 3,
+                  "chunkId": "2124882038111637505",
+                  "filePath": "docs/encoding.rst",
+                  "symbolName": "docs/encoding.rst:1",
+                  "startLine": 1,
+                  "endLine": 9,
+                  "score": 7.524,
+                  "relevant": false
+                }
+              ]
+            }
+          },
+          {
+            "name": "P02-decode",
+            "query": "base64_decode",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 1,
+            "relevantRetrieved": 1,
+            "recallAtK": 1,
+            "precisionAtK": 0.333333,
+            "reciprocalRank": 1,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/encoding.py",
+              "tokenBudget": 800,
+              "usedTokens": 751,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 18,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 23,
+              "hits": [
+                {
+                  "rank": 1,
+                  "chunkId": "2124882038703034369",
+                  "filePath": "src/itsdangerous/encoding.py",
+                  "symbolName": "src/itsdangerous/encoding.py:1",
+                  "startLine": 22,
+                  "endLine": 46,
+                  "score": 236.145,
+                  "relevant": true
+                },
+                {
+                  "rank": 2,
+                  "chunkId": "2124882037990002689",
+                  "filePath": "tests/test_itsdangerous/test_encoding.py",
+                  "symbolName": "tests/test_itsdangerous/test_encoding.py:1",
+                  "startLine": 17,
+                  "endLine": 38,
+                  "score": 57.002,
+                  "relevant": false
+                },
+                {
+                  "rank": 3,
+                  "chunkId": "2124882038111637505",
+                  "filePath": "docs/encoding.rst",
+                  "symbolName": "docs/encoding.rst:1",
+                  "startLine": 1,
+                  "endLine": 9,
+                  "score": 7.572,
+                  "relevant": false
+                }
+              ]
+            }
+          },
+          {
+            "name": "P03-key",
+            "query": "Signer derive_key secret_key",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 5,
+            "relevantRetrieved": 2,
+            "recallAtK": 0.4,
+            "precisionAtK": 0.666667,
+            "reciprocalRank": 1,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/signer.py",
+              "tokenBudget": 800,
+              "usedTokens": 735,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 41,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 62,
+              "hits": [
+                {
+                  "rank": 1,
+                  "chunkId": "2124882038820474883",
+                  "filePath": "src/itsdangerous/signer.py",
+                  "symbolName": "src/itsdangerous/signer.py:181",
+                  "startLine": 182,
+                  "endLine": 201,
+                  "score": 254.716,
+                  "relevant": true
+                },
+                {
+                  "rank": 2,
+                  "chunkId": "2124882038820474882",
+                  "filePath": "src/itsdangerous/signer.py",
+                  "symbolName": "src/itsdangerous/signer.py:121",
+                  "startLine": 171,
+                  "endLine": 180,
+                  "score": 249.298,
+                  "relevant": true
+                },
+                {
+                  "rank": 3,
+                  "chunkId": "2124882038799503362",
+                  "filePath": "src/itsdangerous/serializer.py",
+                  "symbolName": "src/itsdangerous/serializer.py:181",
+                  "startLine": 233,
+                  "endLine": 240,
+                  "score": 236.219,
+                  "relevant": false
+                }
+              ]
+            }
+          },
+          {
+            "name": "P04-age",
+            "query": "TimestampSigner max_age SignatureExpired",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 4,
+            "relevantRetrieved": 1,
+            "recallAtK": 0.25,
+            "precisionAtK": 0.333333,
+            "reciprocalRank": 1,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/timed.py",
+              "tokenBudget": 800,
+              "usedTokens": 772,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 48,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 51,
+              "hits": [
+                {
+                  "rank": 1,
+                  "chunkId": "2124882038690451457",
+                  "filePath": "src/itsdangerous/timed.py",
+                  "symbolName": "src/itsdangerous/timed.py:181",
+                  "startLine": 181,
+                  "endLine": 202,
+                  "score": 37.87,
+                  "relevant": true
+                },
+                {
+                  "rank": 2,
+                  "chunkId": "2124882038145191938",
+                  "filePath": "docs/timed.rst",
+                  "symbolName": "docs/timed.rst:1",
+                  "startLine": 1,
+                  "endLine": 29,
+                  "score": 19.745,
+                  "relevant": false
+                },
+                {
+                  "rank": 3,
+                  "chunkId": "2124882038543650818",
+                  "filePath": ".github/workflows/publish.yaml",
+                  "symbolName": "jobs.publish-pypi.steps[1].with.packages-dir",
+                  "startLine": 47,
+                  "endLine": 47,
+                  "score": 8,
+                  "relevant": false
+                }
+              ]
+            }
+          },
+          {
+            "name": "P05-fallback",
+            "query": "Serializer iter_unsigners fallback_signers",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 7,
+            "relevantRetrieved": 1,
+            "recallAtK": 0.142857,
+            "precisionAtK": 0.333333,
+            "reciprocalRank": 1,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/serializer.py",
+              "tokenBudget": 800,
+              "usedTokens": 599,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 38,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 34,
+              "hits": [
+                {
+                  "rank": 1,
+                  "chunkId": "2124882038799503363",
+                  "filePath": "src/itsdangerous/serializer.py",
+                  "symbolName": "src/itsdangerous/serializer.py:241",
+                  "startLine": 282,
+                  "endLine": 300,
+                  "score": 254.778,
+                  "relevant": true
+                },
+                {
+                  "rank": 2,
+                  "chunkId": "2124882038686257154",
+                  "filePath": "src/itsdangerous/timed.py",
+                  "symbolName": "src/itsdangerous/timed.py:121",
+                  "startLine": 172,
+                  "endLine": 180,
+                  "score": 236.323,
+                  "relevant": false
+                },
+                {
+                  "rank": 3,
+                  "chunkId": "2124882037973225474",
+                  "filePath": "tests/test_itsdangerous/test_serializer.py",
+                  "symbolName": "tests/test_itsdangerous/test_serializer.py:121",
+                  "startLine": 174,
+                  "endLine": 180,
+                  "score": 82.441,
+                  "relevant": false
+                }
+              ]
+            }
+          },
+          {
+            "name": "P06-uncompress",
+            "query": "URLSafeSerializerMixin zlib decompress",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 2,
+            "relevantRetrieved": 1,
+            "recallAtK": 0.5,
+            "precisionAtK": 0.333333,
+            "reciprocalRank": 1,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/url_safe.py",
+              "tokenBudget": 800,
+              "usedTokens": 734,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 35,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 32,
+              "hits": [
+                {
+                  "rank": 1,
+                  "chunkId": "2124882038728200194",
+                  "filePath": "src/itsdangerous/url_safe.py",
+                  "symbolName": "src/itsdangerous/url_safe.py:1",
+                  "startLine": 1,
+                  "endLine": 29,
+                  "score": 34.556,
+                  "relevant": true
+                },
+                {
+                  "rank": 2,
+                  "chunkId": "2124882037977419777",
+                  "filePath": "tests/test_itsdangerous/test_serializer.py",
+                  "symbolName": "tests/test_itsdangerous/test_serializer.py:181",
+                  "startLine": 181,
+                  "endLine": 197,
+                  "score": 19.166,
+                  "relevant": false
+                }
+              ]
+            }
+          },
+          {
+            "name": "P07-error-cn",
+            "query": "签名验证失败时抛出的异常在哪里定义？",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 2,
+            "relevantRetrieved": 0,
+            "recallAtK": 0,
+            "precisionAtK": 0,
+            "reciprocalRank": 0,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/exc.py",
+              "tokenBudget": 800,
+              "usedTokens": 0,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 192,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 65,
+              "hits": []
+            }
+          },
+          {
+            "name": "P08-age-cn",
+            "query": "带时间戳的令牌如何检查是否过期？",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 4,
+            "relevantRetrieved": 0,
+            "recallAtK": 0,
+            "precisionAtK": 0,
+            "reciprocalRank": 0,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/timed.py",
+              "tokenBudget": 800,
+              "usedTokens": 0,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 192,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 45,
+              "hits": []
+            }
+          },
+          {
+            "name": "P09-dumps-cn",
+            "query": "对象序列化并附加签名在哪里实现？",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 7,
+            "relevantRetrieved": 0,
+            "recallAtK": 0,
+            "precisionAtK": 0,
+            "reciprocalRank": 0,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/serializer.py",
+              "tokenBudget": 800,
+              "usedTokens": 0,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 192,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 38,
+              "hits": []
+            }
+          },
+          {
+            "name": "P10-json-cn",
+            "query": "JSON 序列化采用哪些默认选项？",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 1,
+            "relevantRetrieved": 1,
+            "recallAtK": 1,
+            "precisionAtK": 0.333333,
+            "reciprocalRank": 1,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/_json.py",
+              "tokenBudget": 800,
+              "usedTokens": 458,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 12,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 16,
+              "hits": [
+                {
+                  "rank": 1,
+                  "chunkId": "2124882038669479937",
+                  "filePath": "src/itsdangerous/_json.py",
+                  "symbolName": "src/itsdangerous/_json.py:1",
+                  "startLine": 1,
+                  "endLine": 19,
+                  "score": 19.773,
+                  "relevant": true
+                },
+                {
+                  "rank": 2,
+                  "chunkId": "2124882038229078017",
+                  "filePath": ".devcontainer/devcontainer.json",
+                  "symbolName": ".devcontainer/devcontainer.json:1",
+                  "startLine": 1,
+                  "endLine": 18,
+                  "score": 12.386,
+                  "relevant": false
+                }
+              ]
+            }
+          },
+          {
+            "name": "P11-compress",
+            "query": "URLSafeSerializerMixin dump_payload compress",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 2,
+            "relevantRetrieved": 1,
+            "recallAtK": 0.5,
+            "precisionAtK": 0.333333,
+            "reciprocalRank": 1,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/url_safe.py",
+              "tokenBudget": 800,
+              "usedTokens": 734,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 42,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 33,
+              "hits": [
+                {
+                  "rank": 1,
+                  "chunkId": "2124882038728200194",
+                  "filePath": "src/itsdangerous/url_safe.py",
+                  "symbolName": "src/itsdangerous/url_safe.py:1",
+                  "startLine": 50,
+                  "endLine": 60,
+                  "score": 247.733,
+                  "relevant": true
+                },
+                {
+                  "rank": 2,
+                  "chunkId": "2124882038799503363",
+                  "filePath": "src/itsdangerous/serializer.py",
+                  "symbolName": "src/itsdangerous/serializer.py:241",
+                  "startLine": 267,
+                  "endLine": 287,
+                  "score": 246.476,
+                  "relevant": false
+                },
+                {
+                  "rank": 3,
+                  "chunkId": "2124882038195523586",
+                  "filePath": "docs/exceptions.rst",
+                  "symbolName": "docs/exceptions.rst:1",
+                  "startLine": 1,
+                  "endLine": 23,
+                  "score": 1.027,
+                  "relevant": false
+                }
+              ]
+            }
+          },
+          {
+            "name": "P12-bytes",
+            "query": "want_bytes UTF-8 bytes",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 1,
+            "relevantRetrieved": 1,
+            "recallAtK": 1,
+            "precisionAtK": 0.333333,
+            "reciprocalRank": 1,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/encoding.py",
+              "tokenBudget": 800,
+              "usedTokens": 776,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 35,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 25,
+              "hits": [
+                {
+                  "rank": 1,
+                  "chunkId": "2124882038703034369",
+                  "filePath": "src/itsdangerous/encoding.py",
+                  "symbolName": "src/itsdangerous/encoding.py:1",
+                  "startLine": 1,
+                  "endLine": 35,
+                  "score": 234.084,
+                  "relevant": true
+                },
+                {
+                  "rank": 2,
+                  "chunkId": "2124882037990002689",
+                  "filePath": "tests/test_itsdangerous/test_encoding.py",
+                  "symbolName": "tests/test_itsdangerous/test_encoding.py:1",
+                  "startLine": 8,
+                  "endLine": 38,
+                  "score": 52.922,
+                  "relevant": false
+                }
+              ]
+            }
+          },
+          {
+            "name": "C01-missing",
+            "query": "deliberately missing control file",
+            "topK": 3,
+            "expectationResolved": false,
+            "expectedCount": 0,
+            "relevantRetrieved": 0,
+            "recallAtK": 0,
+            "precisionAtK": 0,
+            "reciprocalRank": 0,
+            "note": "预期文件或符号未在当前revision中建立索引",
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/__missing_control__.py",
+              "tokenBudget": 800,
+              "usedTokens": 0,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "NOT_RUN",
+              "candidateCount": 0,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 0,
+              "hits": []
+            }
+          }
+        ],
+        "datasetFingerprint": "b1ff7debabf28818b2b32f5e1af2f334c47bddb1eb0640f0c323c519d6a34677"
+      }
+    },
+    {
+      "budget": 800,
+      "repeat": 2,
+      "run": {
+        "id": "2124883210725789698",
+        "projectId": "2124882024677281793",
+        "revision": "672971d66a2ef9f85151e53283113f33d642dabd",
+        "datasetVersion": "itsdangerous-location-v1",
+        "retrievalConfigVersion": "lexical-graph-v3",
+        "retrievalMode": "LEXICAL",
+        "status": "SUCCEEDED",
+        "totalCases": 13,
+        "resolvedCases": 12,
+        "recallAtK": 0.482738,
+        "precisionAtK": 0.277778,
+        "hitRateAtK": 0.75,
+        "meanReciprocalRank": 0.75,
+        "createdAt": "2026-11-23T23:10:10.077858",
+        "finishedAt": "2026-11-23T23:10:10.51513",
+        "cases": [
+          {
+            "name": "P01-encode",
+            "query": "base64_encode",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 1,
+            "relevantRetrieved": 1,
+            "recallAtK": 1,
+            "precisionAtK": 0.333333,
+            "reciprocalRank": 1,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/encoding.py",
+              "tokenBudget": 800,
+              "usedTokens": 769,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 16,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 18,
+              "hits": [
+                {
+                  "rank": 1,
+                  "chunkId": "2124882038703034369",
+                  "filePath": "src/itsdangerous/encoding.py",
+                  "symbolName": "src/itsdangerous/encoding.py:1",
+                  "startLine": 12,
+                  "endLine": 38,
+                  "score": 237.917,
+                  "relevant": true
+                },
+                {
+                  "rank": 2,
+                  "chunkId": "2124882037990002689",
+                  "filePath": "tests/test_itsdangerous/test_encoding.py",
+                  "symbolName": "tests/test_itsdangerous/test_encoding.py:1",
+                  "startLine": 14,
+                  "endLine": 38,
+                  "score": 56.048,
+                  "relevant": false
+                },
+                {
+                  "rank": 3,
+                  "chunkId": "2124882038111637505",
+                  "filePath": "docs/encoding.rst",
+                  "symbolName": "docs/encoding.rst:1",
+                  "startLine": 1,
+                  "endLine": 9,
+                  "score": 7.524,
+                  "relevant": false
+                }
+              ]
+            }
+          },
+          {
+            "name": "P02-decode",
+            "query": "base64_decode",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 1,
+            "relevantRetrieved": 1,
+            "recallAtK": 1,
+            "precisionAtK": 0.333333,
+            "reciprocalRank": 1,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/encoding.py",
+              "tokenBudget": 800,
+              "usedTokens": 751,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 18,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 21,
+              "hits": [
+                {
+                  "rank": 1,
+                  "chunkId": "2124882038703034369",
+                  "filePath": "src/itsdangerous/encoding.py",
+                  "symbolName": "src/itsdangerous/encoding.py:1",
+                  "startLine": 22,
+                  "endLine": 46,
+                  "score": 236.145,
+                  "relevant": true
+                },
+                {
+                  "rank": 2,
+                  "chunkId": "2124882037990002689",
+                  "filePath": "tests/test_itsdangerous/test_encoding.py",
+                  "symbolName": "tests/test_itsdangerous/test_encoding.py:1",
+                  "startLine": 17,
+                  "endLine": 38,
+                  "score": 57.002,
+                  "relevant": false
+                },
+                {
+                  "rank": 3,
+                  "chunkId": "2124882038111637505",
+                  "filePath": "docs/encoding.rst",
+                  "symbolName": "docs/encoding.rst:1",
+                  "startLine": 1,
+                  "endLine": 9,
+                  "score": 7.572,
+                  "relevant": false
+                }
+              ]
+            }
+          },
+          {
+            "name": "P03-key",
+            "query": "Signer derive_key secret_key",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 5,
+            "relevantRetrieved": 2,
+            "recallAtK": 0.4,
+            "precisionAtK": 0.666667,
+            "reciprocalRank": 1,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/signer.py",
+              "tokenBudget": 800,
+              "usedTokens": 735,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 41,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 36,
+              "hits": [
+                {
+                  "rank": 1,
+                  "chunkId": "2124882038820474883",
+                  "filePath": "src/itsdangerous/signer.py",
+                  "symbolName": "src/itsdangerous/signer.py:181",
+                  "startLine": 182,
+                  "endLine": 201,
+                  "score": 254.716,
+                  "relevant": true
+                },
+                {
+                  "rank": 2,
+                  "chunkId": "2124882038820474882",
+                  "filePath": "src/itsdangerous/signer.py",
+                  "symbolName": "src/itsdangerous/signer.py:121",
+                  "startLine": 171,
+                  "endLine": 180,
+                  "score": 249.298,
+                  "relevant": true
+                },
+                {
+                  "rank": 3,
+                  "chunkId": "2124882038799503362",
+                  "filePath": "src/itsdangerous/serializer.py",
+                  "symbolName": "src/itsdangerous/serializer.py:181",
+                  "startLine": 233,
+                  "endLine": 240,
+                  "score": 236.219,
+                  "relevant": false
+                }
+              ]
+            }
+          },
+          {
+            "name": "P04-age",
+            "query": "TimestampSigner max_age SignatureExpired",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 4,
+            "relevantRetrieved": 1,
+            "recallAtK": 0.25,
+            "precisionAtK": 0.333333,
+            "reciprocalRank": 1,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/timed.py",
+              "tokenBudget": 800,
+              "usedTokens": 772,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 48,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 46,
+              "hits": [
+                {
+                  "rank": 1,
+                  "chunkId": "2124882038690451457",
+                  "filePath": "src/itsdangerous/timed.py",
+                  "symbolName": "src/itsdangerous/timed.py:181",
+                  "startLine": 181,
+                  "endLine": 202,
+                  "score": 37.87,
+                  "relevant": true
+                },
+                {
+                  "rank": 2,
+                  "chunkId": "2124882038145191938",
+                  "filePath": "docs/timed.rst",
+                  "symbolName": "docs/timed.rst:1",
+                  "startLine": 1,
+                  "endLine": 29,
+                  "score": 19.745,
+                  "relevant": false
+                },
+                {
+                  "rank": 3,
+                  "chunkId": "2124882038543650818",
+                  "filePath": ".github/workflows/publish.yaml",
+                  "symbolName": "jobs.publish-pypi.steps[1].with.packages-dir",
+                  "startLine": 47,
+                  "endLine": 47,
+                  "score": 8,
+                  "relevant": false
+                }
+              ]
+            }
+          },
+          {
+            "name": "P05-fallback",
+            "query": "Serializer iter_unsigners fallback_signers",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 7,
+            "relevantRetrieved": 1,
+            "recallAtK": 0.142857,
+            "precisionAtK": 0.333333,
+            "reciprocalRank": 1,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/serializer.py",
+              "tokenBudget": 800,
+              "usedTokens": 599,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 38,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 36,
+              "hits": [
+                {
+                  "rank": 1,
+                  "chunkId": "2124882038799503363",
+                  "filePath": "src/itsdangerous/serializer.py",
+                  "symbolName": "src/itsdangerous/serializer.py:241",
+                  "startLine": 282,
+                  "endLine": 300,
+                  "score": 254.778,
+                  "relevant": true
+                },
+                {
+                  "rank": 2,
+                  "chunkId": "2124882038686257154",
+                  "filePath": "src/itsdangerous/timed.py",
+                  "symbolName": "src/itsdangerous/timed.py:121",
+                  "startLine": 172,
+                  "endLine": 180,
+                  "score": 236.323,
+                  "relevant": false
+                },
+                {
+                  "rank": 3,
+                  "chunkId": "2124882037973225474",
+                  "filePath": "tests/test_itsdangerous/test_serializer.py",
+                  "symbolName": "tests/test_itsdangerous/test_serializer.py:121",
+                  "startLine": 174,
+                  "endLine": 180,
+                  "score": 82.441,
+                  "relevant": false
+                }
+              ]
+            }
+          },
+          {
+            "name": "P06-uncompress",
+            "query": "URLSafeSerializerMixin zlib decompress",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 2,
+            "relevantRetrieved": 1,
+            "recallAtK": 0.5,
+            "precisionAtK": 0.333333,
+            "reciprocalRank": 1,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/url_safe.py",
+              "tokenBudget": 800,
+              "usedTokens": 734,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 35,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 33,
+              "hits": [
+                {
+                  "rank": 1,
+                  "chunkId": "2124882038728200194",
+                  "filePath": "src/itsdangerous/url_safe.py",
+                  "symbolName": "src/itsdangerous/url_safe.py:1",
+                  "startLine": 1,
+                  "endLine": 29,
+                  "score": 34.556,
+                  "relevant": true
+                },
+                {
+                  "rank": 2,
+                  "chunkId": "2124882037977419777",
+                  "filePath": "tests/test_itsdangerous/test_serializer.py",
+                  "symbolName": "tests/test_itsdangerous/test_serializer.py:181",
+                  "startLine": 181,
+                  "endLine": 197,
+                  "score": 19.166,
+                  "relevant": false
+                }
+              ]
+            }
+          },
+          {
+            "name": "P07-error-cn",
+            "query": "签名验证失败时抛出的异常在哪里定义？",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 2,
+            "relevantRetrieved": 0,
+            "recallAtK": 0,
+            "precisionAtK": 0,
+            "reciprocalRank": 0,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/exc.py",
+              "tokenBudget": 800,
+              "usedTokens": 0,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 192,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 60,
+              "hits": []
+            }
+          },
+          {
+            "name": "P08-age-cn",
+            "query": "带时间戳的令牌如何检查是否过期？",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 4,
+            "relevantRetrieved": 0,
+            "recallAtK": 0,
+            "precisionAtK": 0,
+            "reciprocalRank": 0,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/timed.py",
+              "tokenBudget": 800,
+              "usedTokens": 0,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 192,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 41,
+              "hits": []
+            }
+          },
+          {
+            "name": "P09-dumps-cn",
+            "query": "对象序列化并附加签名在哪里实现？",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 7,
+            "relevantRetrieved": 0,
+            "recallAtK": 0,
+            "precisionAtK": 0,
+            "reciprocalRank": 0,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/serializer.py",
+              "tokenBudget": 800,
+              "usedTokens": 0,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 192,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 46,
+              "hits": []
+            }
+          },
+          {
+            "name": "P10-json-cn",
+            "query": "JSON 序列化采用哪些默认选项？",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 1,
+            "relevantRetrieved": 1,
+            "recallAtK": 1,
+            "precisionAtK": 0.333333,
+            "reciprocalRank": 1,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/_json.py",
+              "tokenBudget": 800,
+              "usedTokens": 458,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 12,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 20,
+              "hits": [
+                {
+                  "rank": 1,
+                  "chunkId": "2124882038669479937",
+                  "filePath": "src/itsdangerous/_json.py",
+                  "symbolName": "src/itsdangerous/_json.py:1",
+                  "startLine": 1,
+                  "endLine": 19,
+                  "score": 19.773,
+                  "relevant": true
+                },
+                {
+                  "rank": 2,
+                  "chunkId": "2124882038229078017",
+                  "filePath": ".devcontainer/devcontainer.json",
+                  "symbolName": ".devcontainer/devcontainer.json:1",
+                  "startLine": 1,
+                  "endLine": 18,
+                  "score": 12.386,
+                  "relevant": false
+                }
+              ]
+            }
+          },
+          {
+            "name": "P11-compress",
+            "query": "URLSafeSerializerMixin dump_payload compress",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 2,
+            "relevantRetrieved": 1,
+            "recallAtK": 0.5,
+            "precisionAtK": 0.333333,
+            "reciprocalRank": 1,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/url_safe.py",
+              "tokenBudget": 800,
+              "usedTokens": 734,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 42,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 28,
+              "hits": [
+                {
+                  "rank": 1,
+                  "chunkId": "2124882038728200194",
+                  "filePath": "src/itsdangerous/url_safe.py",
+                  "symbolName": "src/itsdangerous/url_safe.py:1",
+                  "startLine": 50,
+                  "endLine": 60,
+                  "score": 247.733,
+                  "relevant": true
+                },
+                {
+                  "rank": 2,
+                  "chunkId": "2124882038799503363",
+                  "filePath": "src/itsdangerous/serializer.py",
+                  "symbolName": "src/itsdangerous/serializer.py:241",
+                  "startLine": 267,
+                  "endLine": 287,
+                  "score": 246.476,
+                  "relevant": false
+                },
+                {
+                  "rank": 3,
+                  "chunkId": "2124882038195523586",
+                  "filePath": "docs/exceptions.rst",
+                  "symbolName": "docs/exceptions.rst:1",
+                  "startLine": 1,
+                  "endLine": 23,
+                  "score": 1.027,
+                  "relevant": false
+                }
+              ]
+            }
+          },
+          {
+            "name": "P12-bytes",
+            "query": "want_bytes UTF-8 bytes",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 1,
+            "relevantRetrieved": 1,
+            "recallAtK": 1,
+            "precisionAtK": 0.333333,
+            "reciprocalRank": 1,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/encoding.py",
+              "tokenBudget": 800,
+              "usedTokens": 776,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 35,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 24,
+              "hits": [
+                {
+                  "rank": 1,
+                  "chunkId": "2124882038703034369",
+                  "filePath": "src/itsdangerous/encoding.py",
+                  "symbolName": "src/itsdangerous/encoding.py:1",
+                  "startLine": 1,
+                  "endLine": 35,
+                  "score": 234.084,
+                  "relevant": true
+                },
+                {
+                  "rank": 2,
+                  "chunkId": "2124882037990002689",
+                  "filePath": "tests/test_itsdangerous/test_encoding.py",
+                  "symbolName": "tests/test_itsdangerous/test_encoding.py:1",
+                  "startLine": 8,
+                  "endLine": 38,
+                  "score": 52.922,
+                  "relevant": false
+                }
+              ]
+            }
+          },
+          {
+            "name": "C01-missing",
+            "query": "deliberately missing control file",
+            "topK": 3,
+            "expectationResolved": false,
+            "expectedCount": 0,
+            "relevantRetrieved": 0,
+            "recallAtK": 0,
+            "precisionAtK": 0,
+            "reciprocalRank": 0,
+            "note": "预期文件或符号未在当前revision中建立索引",
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/__missing_control__.py",
+              "tokenBudget": 800,
+              "usedTokens": 0,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "NOT_RUN",
+              "candidateCount": 0,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 0,
+              "hits": []
+            }
+          }
+        ],
+        "datasetFingerprint": "b1ff7debabf28818b2b32f5e1af2f334c47bddb1eb0640f0c323c519d6a34677"
+      }
+    },
+    {
+      "budget": 800,
+      "repeat": 3,
+      "run": {
+        "id": "2124883212529340418",
+        "projectId": "2124882024677281793",
+        "revision": "672971d66a2ef9f85151e53283113f33d642dabd",
+        "datasetVersion": "itsdangerous-location-v1",
+        "retrievalConfigVersion": "lexical-graph-v3",
+        "retrievalMode": "LEXICAL",
+        "status": "SUCCEEDED",
+        "totalCases": 13,
+        "resolvedCases": 12,
+        "recallAtK": 0.482738,
+        "precisionAtK": 0.277778,
+        "hitRateAtK": 0.75,
+        "meanReciprocalRank": 0.75,
+        "createdAt": "2026-11-23T23:10:10.525636",
+        "finishedAt": "2026-11-23T23:10:10.94668",
+        "cases": [
+          {
+            "name": "P01-encode",
+            "query": "base64_encode",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 1,
+            "relevantRetrieved": 1,
+            "recallAtK": 1,
+            "precisionAtK": 0.333333,
+            "reciprocalRank": 1,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/encoding.py",
+              "tokenBudget": 800,
+              "usedTokens": 769,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 16,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 16,
+              "hits": [
+                {
+                  "rank": 1,
+                  "chunkId": "2124882038703034369",
+                  "filePath": "src/itsdangerous/encoding.py",
+                  "symbolName": "src/itsdangerous/encoding.py:1",
+                  "startLine": 12,
+                  "endLine": 38,
+                  "score": 237.917,
+                  "relevant": true
+                },
+                {
+                  "rank": 2,
+                  "chunkId": "2124882037990002689",
+                  "filePath": "tests/test_itsdangerous/test_encoding.py",
+                  "symbolName": "tests/test_itsdangerous/test_encoding.py:1",
+                  "startLine": 14,
+                  "endLine": 38,
+                  "score": 56.048,
+                  "relevant": false
+                },
+                {
+                  "rank": 3,
+                  "chunkId": "2124882038111637505",
+                  "filePath": "docs/encoding.rst",
+                  "symbolName": "docs/encoding.rst:1",
+                  "startLine": 1,
+                  "endLine": 9,
+                  "score": 7.524,
+                  "relevant": false
+                }
+              ]
+            }
+          },
+          {
+            "name": "P02-decode",
+            "query": "base64_decode",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 1,
+            "relevantRetrieved": 1,
+            "recallAtK": 1,
+            "precisionAtK": 0.333333,
+            "reciprocalRank": 1,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/encoding.py",
+              "tokenBudget": 800,
+              "usedTokens": 751,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 18,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 17,
+              "hits": [
+                {
+                  "rank": 1,
+                  "chunkId": "2124882038703034369",
+                  "filePath": "src/itsdangerous/encoding.py",
+                  "symbolName": "src/itsdangerous/encoding.py:1",
+                  "startLine": 22,
+                  "endLine": 46,
+                  "score": 236.145,
+                  "relevant": true
+                },
+                {
+                  "rank": 2,
+                  "chunkId": "2124882037990002689",
+                  "filePath": "tests/test_itsdangerous/test_encoding.py",
+                  "symbolName": "tests/test_itsdangerous/test_encoding.py:1",
+                  "startLine": 17,
+                  "endLine": 38,
+                  "score": 57.002,
+                  "relevant": false
+                },
+                {
+                  "rank": 3,
+                  "chunkId": "2124882038111637505",
+                  "filePath": "docs/encoding.rst",
+                  "symbolName": "docs/encoding.rst:1",
+                  "startLine": 1,
+                  "endLine": 9,
+                  "score": 7.572,
+                  "relevant": false
+                }
+              ]
+            }
+          },
+          {
+            "name": "P03-key",
+            "query": "Signer derive_key secret_key",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 5,
+            "relevantRetrieved": 2,
+            "recallAtK": 0.4,
+            "precisionAtK": 0.666667,
+            "reciprocalRank": 1,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/signer.py",
+              "tokenBudget": 800,
+              "usedTokens": 735,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 41,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 36,
+              "hits": [
+                {
+                  "rank": 1,
+                  "chunkId": "2124882038820474883",
+                  "filePath": "src/itsdangerous/signer.py",
+                  "symbolName": "src/itsdangerous/signer.py:181",
+                  "startLine": 182,
+                  "endLine": 201,
+                  "score": 254.716,
+                  "relevant": true
+                },
+                {
+                  "rank": 2,
+                  "chunkId": "2124882038820474882",
+                  "filePath": "src/itsdangerous/signer.py",
+                  "symbolName": "src/itsdangerous/signer.py:121",
+                  "startLine": 171,
+                  "endLine": 180,
+                  "score": 249.298,
+                  "relevant": true
+                },
+                {
+                  "rank": 3,
+                  "chunkId": "2124882038799503362",
+                  "filePath": "src/itsdangerous/serializer.py",
+                  "symbolName": "src/itsdangerous/serializer.py:181",
+                  "startLine": 233,
+                  "endLine": 240,
+                  "score": 236.219,
+                  "relevant": false
+                }
+              ]
+            }
+          },
+          {
+            "name": "P04-age",
+            "query": "TimestampSigner max_age SignatureExpired",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 4,
+            "relevantRetrieved": 1,
+            "recallAtK": 0.25,
+            "precisionAtK": 0.333333,
+            "reciprocalRank": 1,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/timed.py",
+              "tokenBudget": 800,
+              "usedTokens": 772,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 48,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 47,
+              "hits": [
+                {
+                  "rank": 1,
+                  "chunkId": "2124882038690451457",
+                  "filePath": "src/itsdangerous/timed.py",
+                  "symbolName": "src/itsdangerous/timed.py:181",
+                  "startLine": 181,
+                  "endLine": 202,
+                  "score": 37.87,
+                  "relevant": true
+                },
+                {
+                  "rank": 2,
+                  "chunkId": "2124882038145191938",
+                  "filePath": "docs/timed.rst",
+                  "symbolName": "docs/timed.rst:1",
+                  "startLine": 1,
+                  "endLine": 29,
+                  "score": 19.745,
+                  "relevant": false
+                },
+                {
+                  "rank": 3,
+                  "chunkId": "2124882038543650818",
+                  "filePath": ".github/workflows/publish.yaml",
+                  "symbolName": "jobs.publish-pypi.steps[1].with.packages-dir",
+                  "startLine": 47,
+                  "endLine": 47,
+                  "score": 8,
+                  "relevant": false
+                }
+              ]
+            }
+          },
+          {
+            "name": "P05-fallback",
+            "query": "Serializer iter_unsigners fallback_signers",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 7,
+            "relevantRetrieved": 1,
+            "recallAtK": 0.142857,
+            "precisionAtK": 0.333333,
+            "reciprocalRank": 1,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/serializer.py",
+              "tokenBudget": 800,
+              "usedTokens": 599,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 38,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 35,
+              "hits": [
+                {
+                  "rank": 1,
+                  "chunkId": "2124882038799503363",
+                  "filePath": "src/itsdangerous/serializer.py",
+                  "symbolName": "src/itsdangerous/serializer.py:241",
+                  "startLine": 282,
+                  "endLine": 300,
+                  "score": 254.778,
+                  "relevant": true
+                },
+                {
+                  "rank": 2,
+                  "chunkId": "2124882038686257154",
+                  "filePath": "src/itsdangerous/timed.py",
+                  "symbolName": "src/itsdangerous/timed.py:121",
+                  "startLine": 172,
+                  "endLine": 180,
+                  "score": 236.323,
+                  "relevant": false
+                },
+                {
+                  "rank": 3,
+                  "chunkId": "2124882037973225474",
+                  "filePath": "tests/test_itsdangerous/test_serializer.py",
+                  "symbolName": "tests/test_itsdangerous/test_serializer.py:121",
+                  "startLine": 174,
+                  "endLine": 180,
+                  "score": 82.441,
+                  "relevant": false
+                }
+              ]
+            }
+          },
+          {
+            "name": "P06-uncompress",
+            "query": "URLSafeSerializerMixin zlib decompress",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 2,
+            "relevantRetrieved": 1,
+            "recallAtK": 0.5,
+            "precisionAtK": 0.333333,
+            "reciprocalRank": 1,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/url_safe.py",
+              "tokenBudget": 800,
+              "usedTokens": 734,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 35,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 28,
+              "hits": [
+                {
+                  "rank": 1,
+                  "chunkId": "2124882038728200194",
+                  "filePath": "src/itsdangerous/url_safe.py",
+                  "symbolName": "src/itsdangerous/url_safe.py:1",
+                  "startLine": 1,
+                  "endLine": 29,
+                  "score": 34.556,
+                  "relevant": true
+                },
+                {
+                  "rank": 2,
+                  "chunkId": "2124882037977419777",
+                  "filePath": "tests/test_itsdangerous/test_serializer.py",
+                  "symbolName": "tests/test_itsdangerous/test_serializer.py:181",
+                  "startLine": 181,
+                  "endLine": 197,
+                  "score": 19.166,
+                  "relevant": false
+                }
+              ]
+            }
+          },
+          {
+            "name": "P07-error-cn",
+            "query": "签名验证失败时抛出的异常在哪里定义？",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 2,
+            "relevantRetrieved": 0,
+            "recallAtK": 0,
+            "precisionAtK": 0,
+            "reciprocalRank": 0,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/exc.py",
+              "tokenBudget": 800,
+              "usedTokens": 0,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 192,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 62,
+              "hits": []
+            }
+          },
+          {
+            "name": "P08-age-cn",
+            "query": "带时间戳的令牌如何检查是否过期？",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 4,
+            "relevantRetrieved": 0,
+            "recallAtK": 0,
+            "precisionAtK": 0,
+            "reciprocalRank": 0,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/timed.py",
+              "tokenBudget": 800,
+              "usedTokens": 0,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 192,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 45,
+              "hits": []
+            }
+          },
+          {
+            "name": "P09-dumps-cn",
+            "query": "对象序列化并附加签名在哪里实现？",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 7,
+            "relevantRetrieved": 0,
+            "recallAtK": 0,
+            "precisionAtK": 0,
+            "reciprocalRank": 0,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/serializer.py",
+              "tokenBudget": 800,
+              "usedTokens": 0,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 192,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 38,
+              "hits": []
+            }
+          },
+          {
+            "name": "P10-json-cn",
+            "query": "JSON 序列化采用哪些默认选项？",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 1,
+            "relevantRetrieved": 1,
+            "recallAtK": 1,
+            "precisionAtK": 0.333333,
+            "reciprocalRank": 1,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/_json.py",
+              "tokenBudget": 800,
+              "usedTokens": 458,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 12,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 16,
+              "hits": [
+                {
+                  "rank": 1,
+                  "chunkId": "2124882038669479937",
+                  "filePath": "src/itsdangerous/_json.py",
+                  "symbolName": "src/itsdangerous/_json.py:1",
+                  "startLine": 1,
+                  "endLine": 19,
+                  "score": 19.773,
+                  "relevant": true
+                },
+                {
+                  "rank": 2,
+                  "chunkId": "2124882038229078017",
+                  "filePath": ".devcontainer/devcontainer.json",
+                  "symbolName": ".devcontainer/devcontainer.json:1",
+                  "startLine": 1,
+                  "endLine": 18,
+                  "score": 12.386,
+                  "relevant": false
+                }
+              ]
+            }
+          },
+          {
+            "name": "P11-compress",
+            "query": "URLSafeSerializerMixin dump_payload compress",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 2,
+            "relevantRetrieved": 1,
+            "recallAtK": 0.5,
+            "precisionAtK": 0.333333,
+            "reciprocalRank": 1,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/url_safe.py",
+              "tokenBudget": 800,
+              "usedTokens": 734,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 42,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 27,
+              "hits": [
+                {
+                  "rank": 1,
+                  "chunkId": "2124882038728200194",
+                  "filePath": "src/itsdangerous/url_safe.py",
+                  "symbolName": "src/itsdangerous/url_safe.py:1",
+                  "startLine": 50,
+                  "endLine": 60,
+                  "score": 247.733,
+                  "relevant": true
+                },
+                {
+                  "rank": 2,
+                  "chunkId": "2124882038799503363",
+                  "filePath": "src/itsdangerous/serializer.py",
+                  "symbolName": "src/itsdangerous/serializer.py:241",
+                  "startLine": 267,
+                  "endLine": 287,
+                  "score": 246.476,
+                  "relevant": false
+                },
+                {
+                  "rank": 3,
+                  "chunkId": "2124882038195523586",
+                  "filePath": "docs/exceptions.rst",
+                  "symbolName": "docs/exceptions.rst:1",
+                  "startLine": 1,
+                  "endLine": 23,
+                  "score": 1.027,
+                  "relevant": false
+                }
+              ]
+            }
+          },
+          {
+            "name": "P12-bytes",
+            "query": "want_bytes UTF-8 bytes",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 1,
+            "relevantRetrieved": 1,
+            "recallAtK": 1,
+            "precisionAtK": 0.333333,
+            "reciprocalRank": 1,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/encoding.py",
+              "tokenBudget": 800,
+              "usedTokens": 776,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 35,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 24,
+              "hits": [
+                {
+                  "rank": 1,
+                  "chunkId": "2124882038703034369",
+                  "filePath": "src/itsdangerous/encoding.py",
+                  "symbolName": "src/itsdangerous/encoding.py:1",
+                  "startLine": 1,
+                  "endLine": 35,
+                  "score": 234.084,
+                  "relevant": true
+                },
+                {
+                  "rank": 2,
+                  "chunkId": "2124882037990002689",
+                  "filePath": "tests/test_itsdangerous/test_encoding.py",
+                  "symbolName": "tests/test_itsdangerous/test_encoding.py:1",
+                  "startLine": 8,
+                  "endLine": 38,
+                  "score": 52.922,
+                  "relevant": false
+                }
+              ]
+            }
+          },
+          {
+            "name": "C01-missing",
+            "query": "deliberately missing control file",
+            "topK": 3,
+            "expectationResolved": false,
+            "expectedCount": 0,
+            "relevantRetrieved": 0,
+            "recallAtK": 0,
+            "precisionAtK": 0,
+            "reciprocalRank": 0,
+            "note": "预期文件或符号未在当前revision中建立索引",
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/__missing_control__.py",
+              "tokenBudget": 800,
+              "usedTokens": 0,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "NOT_RUN",
+              "candidateCount": 0,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 0,
+              "hits": []
+            }
+          }
+        ],
+        "datasetFingerprint": "b1ff7debabf28818b2b32f5e1af2f334c47bddb1eb0640f0c323c519d6a34677"
+      }
+    },
+    {
+      "budget": 4000,
+      "repeat": 1,
+      "run": {
+        "id": "2124883214370639873",
+        "projectId": "2124882024677281793",
+        "revision": "672971d66a2ef9f85151e53283113f33d642dabd",
+        "datasetVersion": "itsdangerous-location-v1",
+        "retrievalConfigVersion": "lexical-graph-v3",
+        "retrievalMode": "LEXICAL",
+        "status": "SUCCEEDED",
+        "totalCases": 13,
+        "resolvedCases": 12,
+        "recallAtK": 0.503571,
+        "precisionAtK": 0.305556,
+        "hitRateAtK": 0.75,
+        "meanReciprocalRank": 0.75,
+        "createdAt": "2026-11-23T23:10:10.959022",
+        "finishedAt": "2026-11-23T23:10:11.384242",
+        "cases": [
+          {
+            "name": "P01-encode",
+            "query": "base64_encode",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 1,
+            "relevantRetrieved": 1,
+            "recallAtK": 1,
+            "precisionAtK": 0.333333,
+            "reciprocalRank": 1,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/encoding.py",
+              "tokenBudget": 4000,
+              "usedTokens": 981,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 16,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 19,
+              "hits": [
+                {
+                  "rank": 1,
+                  "chunkId": "2124882038703034369",
+                  "filePath": "src/itsdangerous/encoding.py",
+                  "symbolName": "src/itsdangerous/encoding.py:1",
+                  "startLine": 12,
+                  "endLine": 38,
+                  "score": 237.917,
+                  "relevant": true
+                },
+                {
+                  "rank": 2,
+                  "chunkId": "2124882037990002689",
+                  "filePath": "tests/test_itsdangerous/test_encoding.py",
+                  "symbolName": "tests/test_itsdangerous/test_encoding.py:1",
+                  "startLine": 14,
+                  "endLine": 38,
+                  "score": 56.048,
+                  "relevant": false
+                },
+                {
+                  "rank": 3,
+                  "chunkId": "2124882038682062849",
+                  "filePath": "src/itsdangerous/timed.py",
+                  "symbolName": "src/itsdangerous/timed.py:1",
+                  "startLine": 46,
+                  "endLine": 60,
+                  "score": 55.253,
+                  "relevant": false
+                }
+              ]
+            }
+          },
+          {
+            "name": "P02-decode",
+            "query": "base64_decode",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 1,
+            "relevantRetrieved": 1,
+            "recallAtK": 1,
+            "precisionAtK": 0.333333,
+            "reciprocalRank": 1,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/encoding.py",
+              "tokenBudget": 4000,
+              "usedTokens": 1082,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 18,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 17,
+              "hits": [
+                {
+                  "rank": 1,
+                  "chunkId": "2124882038703034369",
+                  "filePath": "src/itsdangerous/encoding.py",
+                  "symbolName": "src/itsdangerous/encoding.py:1",
+                  "startLine": 22,
+                  "endLine": 46,
+                  "score": 236.145,
+                  "relevant": true
+                },
+                {
+                  "rank": 2,
+                  "chunkId": "2124882038728200194",
+                  "filePath": "src/itsdangerous/url_safe.py",
+                  "symbolName": "src/itsdangerous/url_safe.py:1",
+                  "startLine": 32,
+                  "endLine": 56,
+                  "score": 57.002,
+                  "relevant": false
+                },
+                {
+                  "rank": 3,
+                  "chunkId": "2124882037990002689",
+                  "filePath": "tests/test_itsdangerous/test_encoding.py",
+                  "symbolName": "tests/test_itsdangerous/test_encoding.py:1",
+                  "startLine": 17,
+                  "endLine": 38,
+                  "score": 57.002,
+                  "relevant": false
+                }
+              ]
+            }
+          },
+          {
+            "name": "P03-key",
+            "query": "Signer derive_key secret_key",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 5,
+            "relevantRetrieved": 2,
+            "recallAtK": 0.4,
+            "precisionAtK": 0.666667,
+            "reciprocalRank": 1,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/signer.py",
+              "tokenBudget": 4000,
+              "usedTokens": 735,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 41,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 35,
+              "hits": [
+                {
+                  "rank": 1,
+                  "chunkId": "2124882038820474883",
+                  "filePath": "src/itsdangerous/signer.py",
+                  "symbolName": "src/itsdangerous/signer.py:181",
+                  "startLine": 182,
+                  "endLine": 201,
+                  "score": 254.716,
+                  "relevant": true
+                },
+                {
+                  "rank": 2,
+                  "chunkId": "2124882038820474882",
+                  "filePath": "src/itsdangerous/signer.py",
+                  "symbolName": "src/itsdangerous/signer.py:121",
+                  "startLine": 171,
+                  "endLine": 180,
+                  "score": 249.298,
+                  "relevant": true
+                },
+                {
+                  "rank": 3,
+                  "chunkId": "2124882038799503362",
+                  "filePath": "src/itsdangerous/serializer.py",
+                  "symbolName": "src/itsdangerous/serializer.py:181",
+                  "startLine": 233,
+                  "endLine": 240,
+                  "score": 236.219,
+                  "relevant": false
+                }
+              ]
+            }
+          },
+          {
+            "name": "P04-age",
+            "query": "TimestampSigner max_age SignatureExpired",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 4,
+            "relevantRetrieved": 2,
+            "recallAtK": 0.5,
+            "precisionAtK": 0.666667,
+            "reciprocalRank": 1,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/timed.py",
+              "tokenBudget": 4000,
+              "usedTokens": 1203,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 48,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 50,
+              "hits": [
+                {
+                  "rank": 1,
+                  "chunkId": "2124882038690451457",
+                  "filePath": "src/itsdangerous/timed.py",
+                  "symbolName": "src/itsdangerous/timed.py:181",
+                  "startLine": 181,
+                  "endLine": 202,
+                  "score": 37.87,
+                  "relevant": true
+                },
+                {
+                  "rank": 2,
+                  "chunkId": "2124882038686257154",
+                  "filePath": "src/itsdangerous/timed.py",
+                  "symbolName": "src/itsdangerous/timed.py:121",
+                  "startLine": 121,
+                  "endLine": 139,
+                  "score": 36.308,
+                  "relevant": true
+                },
+                {
+                  "rank": 3,
+                  "chunkId": "2124882038015168515",
+                  "filePath": "tests/test_itsdangerous/test_timed.py",
+                  "symbolName": "tests/test_itsdangerous/test_timed.py:61",
+                  "startLine": 61,
+                  "endLine": 85,
+                  "score": 33.3,
+                  "relevant": false
+                }
+              ]
+            }
+          },
+          {
+            "name": "P05-fallback",
+            "query": "Serializer iter_unsigners fallback_signers",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 7,
+            "relevantRetrieved": 1,
+            "recallAtK": 0.142857,
+            "precisionAtK": 0.333333,
+            "reciprocalRank": 1,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/serializer.py",
+              "tokenBudget": 4000,
+              "usedTokens": 599,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 38,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 35,
+              "hits": [
+                {
+                  "rank": 1,
+                  "chunkId": "2124882038799503363",
+                  "filePath": "src/itsdangerous/serializer.py",
+                  "symbolName": "src/itsdangerous/serializer.py:241",
+                  "startLine": 282,
+                  "endLine": 300,
+                  "score": 254.778,
+                  "relevant": true
+                },
+                {
+                  "rank": 2,
+                  "chunkId": "2124882038686257154",
+                  "filePath": "src/itsdangerous/timed.py",
+                  "symbolName": "src/itsdangerous/timed.py:121",
+                  "startLine": 172,
+                  "endLine": 180,
+                  "score": 236.323,
+                  "relevant": false
+                },
+                {
+                  "rank": 3,
+                  "chunkId": "2124882037973225474",
+                  "filePath": "tests/test_itsdangerous/test_serializer.py",
+                  "symbolName": "tests/test_itsdangerous/test_serializer.py:121",
+                  "startLine": 174,
+                  "endLine": 180,
+                  "score": 82.441,
+                  "relevant": false
+                }
+              ]
+            }
+          },
+          {
+            "name": "P06-uncompress",
+            "query": "URLSafeSerializerMixin zlib decompress",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 2,
+            "relevantRetrieved": 1,
+            "recallAtK": 0.5,
+            "precisionAtK": 0.333333,
+            "reciprocalRank": 1,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/url_safe.py",
+              "tokenBudget": 4000,
+              "usedTokens": 1203,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 35,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 31,
+              "hits": [
+                {
+                  "rank": 1,
+                  "chunkId": "2124882038728200194",
+                  "filePath": "src/itsdangerous/url_safe.py",
+                  "symbolName": "src/itsdangerous/url_safe.py:1",
+                  "startLine": 1,
+                  "endLine": 29,
+                  "score": 34.556,
+                  "relevant": true
+                },
+                {
+                  "rank": 2,
+                  "chunkId": "2124882038791114753",
+                  "filePath": "src/itsdangerous/serializer.py",
+                  "symbolName": "src/itsdangerous/serializer.py:1",
+                  "startLine": 1,
+                  "endLine": 25,
+                  "score": 19.889,
+                  "relevant": false
+                },
+                {
+                  "rank": 3,
+                  "chunkId": "2124882038795309057",
+                  "filePath": "src/itsdangerous/serializer.py",
+                  "symbolName": "src/itsdangerous/serializer.py:61",
+                  "startLine": 61,
+                  "endLine": 78,
+                  "score": 19.889,
+                  "relevant": false
+                }
+              ]
+            }
+          },
+          {
+            "name": "P07-error-cn",
+            "query": "签名验证失败时抛出的异常在哪里定义？",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 2,
+            "relevantRetrieved": 0,
+            "recallAtK": 0,
+            "precisionAtK": 0,
+            "reciprocalRank": 0,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/exc.py",
+              "tokenBudget": 4000,
+              "usedTokens": 0,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 192,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 62,
+              "hits": []
+            }
+          },
+          {
+            "name": "P08-age-cn",
+            "query": "带时间戳的令牌如何检查是否过期？",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 4,
+            "relevantRetrieved": 0,
+            "recallAtK": 0,
+            "precisionAtK": 0,
+            "reciprocalRank": 0,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/timed.py",
+              "tokenBudget": 4000,
+              "usedTokens": 0,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 192,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 41,
+              "hits": []
+            }
+          },
+          {
+            "name": "P09-dumps-cn",
+            "query": "对象序列化并附加签名在哪里实现？",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 7,
+            "relevantRetrieved": 0,
+            "recallAtK": 0,
+            "precisionAtK": 0,
+            "reciprocalRank": 0,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/serializer.py",
+              "tokenBudget": 4000,
+              "usedTokens": 0,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 192,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 38,
+              "hits": []
+            }
+          },
+          {
+            "name": "P10-json-cn",
+            "query": "JSON 序列化采用哪些默认选项？",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 1,
+            "relevantRetrieved": 1,
+            "recallAtK": 1,
+            "precisionAtK": 0.333333,
+            "reciprocalRank": 1,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/_json.py",
+              "tokenBudget": 4000,
+              "usedTokens": 859,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 12,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 16,
+              "hits": [
+                {
+                  "rank": 1,
+                  "chunkId": "2124882038669479937",
+                  "filePath": "src/itsdangerous/_json.py",
+                  "symbolName": "src/itsdangerous/_json.py:1",
+                  "startLine": 1,
+                  "endLine": 19,
+                  "score": 19.773,
+                  "relevant": true
+                },
+                {
+                  "rank": 2,
+                  "chunkId": "2124882038229078017",
+                  "filePath": ".devcontainer/devcontainer.json",
+                  "symbolName": ".devcontainer/devcontainer.json:1",
+                  "startLine": 1,
+                  "endLine": 18,
+                  "score": 12.386,
+                  "relevant": false
+                },
+                {
+                  "rank": 3,
+                  "chunkId": "2124882038791114753",
+                  "filePath": "src/itsdangerous/serializer.py",
+                  "symbolName": "src/itsdangerous/serializer.py:1",
+                  "startLine": 1,
+                  "endLine": 25,
+                  "score": 8.773,
+                  "relevant": false
+                }
+              ]
+            }
+          },
+          {
+            "name": "P11-compress",
+            "query": "URLSafeSerializerMixin dump_payload compress",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 2,
+            "relevantRetrieved": 1,
+            "recallAtK": 0.5,
+            "precisionAtK": 0.333333,
+            "reciprocalRank": 1,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/url_safe.py",
+              "tokenBudget": 4000,
+              "usedTokens": 968,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 42,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 30,
+              "hits": [
+                {
+                  "rank": 1,
+                  "chunkId": "2124882038728200194",
+                  "filePath": "src/itsdangerous/url_safe.py",
+                  "symbolName": "src/itsdangerous/url_safe.py:1",
+                  "startLine": 50,
+                  "endLine": 60,
+                  "score": 247.733,
+                  "relevant": true
+                },
+                {
+                  "rank": 2,
+                  "chunkId": "2124882038799503363",
+                  "filePath": "src/itsdangerous/serializer.py",
+                  "symbolName": "src/itsdangerous/serializer.py:241",
+                  "startLine": 267,
+                  "endLine": 287,
+                  "score": 246.476,
+                  "relevant": false
+                },
+                {
+                  "rank": 3,
+                  "chunkId": "2124882038803697665",
+                  "filePath": "src/itsdangerous/serializer.py",
+                  "symbolName": "src/itsdangerous/serializer.py:301",
+                  "startLine": 311,
+                  "endLine": 331,
+                  "score": 68.576,
+                  "relevant": false
+                }
+              ]
+            }
+          },
+          {
+            "name": "P12-bytes",
+            "query": "want_bytes UTF-8 bytes",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 1,
+            "relevantRetrieved": 1,
+            "recallAtK": 1,
+            "precisionAtK": 0.333333,
+            "reciprocalRank": 1,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/encoding.py",
+              "tokenBudget": 4000,
+              "usedTokens": 1203,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 35,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 23,
+              "hits": [
+                {
+                  "rank": 1,
+                  "chunkId": "2124882038703034369",
+                  "filePath": "src/itsdangerous/encoding.py",
+                  "symbolName": "src/itsdangerous/encoding.py:1",
+                  "startLine": 1,
+                  "endLine": 35,
+                  "score": 234.084,
+                  "relevant": true
+                },
+                {
+                  "rank": 2,
+                  "chunkId": "2124882038799503363",
+                  "filePath": "src/itsdangerous/serializer.py",
+                  "symbolName": "src/itsdangerous/serializer.py:241",
+                  "startLine": 273,
+                  "endLine": 290,
+                  "score": 54.304,
+                  "relevant": false
+                },
+                {
+                  "rank": 3,
+                  "chunkId": "2124882038803697665",
+                  "filePath": "src/itsdangerous/serializer.py",
+                  "symbolName": "src/itsdangerous/serializer.py:301",
+                  "startLine": 311,
+                  "endLine": 331,
+                  "score": 53.142,
+                  "relevant": false
+                }
+              ]
+            }
+          },
+          {
+            "name": "C01-missing",
+            "query": "deliberately missing control file",
+            "topK": 3,
+            "expectationResolved": false,
+            "expectedCount": 0,
+            "relevantRetrieved": 0,
+            "recallAtK": 0,
+            "precisionAtK": 0,
+            "reciprocalRank": 0,
+            "note": "预期文件或符号未在当前revision中建立索引",
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/__missing_control__.py",
+              "tokenBudget": 4000,
+              "usedTokens": 0,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "NOT_RUN",
+              "candidateCount": 0,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 0,
+              "hits": []
+            }
+          }
+        ],
+        "datasetFingerprint": "b1ff7debabf28818b2b32f5e1af2f334c47bddb1eb0640f0c323c519d6a34677"
+      }
+    },
+    {
+      "budget": 4000,
+      "repeat": 2,
+      "run": {
+        "id": "2124883216165801986",
+        "projectId": "2124882024677281793",
+        "revision": "672971d66a2ef9f85151e53283113f33d642dabd",
+        "datasetVersion": "itsdangerous-location-v1",
+        "retrievalConfigVersion": "lexical-graph-v3",
+        "retrievalMode": "LEXICAL",
+        "status": "SUCCEEDED",
+        "totalCases": 13,
+        "resolvedCases": 12,
+        "recallAtK": 0.503571,
+        "precisionAtK": 0.305556,
+        "hitRateAtK": 0.75,
+        "meanReciprocalRank": 0.75,
+        "createdAt": "2026-11-23T23:10:11.393655",
+        "finishedAt": "2026-11-23T23:10:11.81219",
+        "cases": [
+          {
+            "name": "P01-encode",
+            "query": "base64_encode",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 1,
+            "relevantRetrieved": 1,
+            "recallAtK": 1,
+            "precisionAtK": 0.333333,
+            "reciprocalRank": 1,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/encoding.py",
+              "tokenBudget": 4000,
+              "usedTokens": 981,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 16,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 15,
+              "hits": [
+                {
+                  "rank": 1,
+                  "chunkId": "2124882038703034369",
+                  "filePath": "src/itsdangerous/encoding.py",
+                  "symbolName": "src/itsdangerous/encoding.py:1",
+                  "startLine": 12,
+                  "endLine": 38,
+                  "score": 237.917,
+                  "relevant": true
+                },
+                {
+                  "rank": 2,
+                  "chunkId": "2124882037990002689",
+                  "filePath": "tests/test_itsdangerous/test_encoding.py",
+                  "symbolName": "tests/test_itsdangerous/test_encoding.py:1",
+                  "startLine": 14,
+                  "endLine": 38,
+                  "score": 56.048,
+                  "relevant": false
+                },
+                {
+                  "rank": 3,
+                  "chunkId": "2124882038682062849",
+                  "filePath": "src/itsdangerous/timed.py",
+                  "symbolName": "src/itsdangerous/timed.py:1",
+                  "startLine": 46,
+                  "endLine": 60,
+                  "score": 55.253,
+                  "relevant": false
+                }
+              ]
+            }
+          },
+          {
+            "name": "P02-decode",
+            "query": "base64_decode",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 1,
+            "relevantRetrieved": 1,
+            "recallAtK": 1,
+            "precisionAtK": 0.333333,
+            "reciprocalRank": 1,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/encoding.py",
+              "tokenBudget": 4000,
+              "usedTokens": 1082,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 18,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 18,
+              "hits": [
+                {
+                  "rank": 1,
+                  "chunkId": "2124882038703034369",
+                  "filePath": "src/itsdangerous/encoding.py",
+                  "symbolName": "src/itsdangerous/encoding.py:1",
+                  "startLine": 22,
+                  "endLine": 46,
+                  "score": 236.145,
+                  "relevant": true
+                },
+                {
+                  "rank": 2,
+                  "chunkId": "2124882038728200194",
+                  "filePath": "src/itsdangerous/url_safe.py",
+                  "symbolName": "src/itsdangerous/url_safe.py:1",
+                  "startLine": 32,
+                  "endLine": 56,
+                  "score": 57.002,
+                  "relevant": false
+                },
+                {
+                  "rank": 3,
+                  "chunkId": "2124882037990002689",
+                  "filePath": "tests/test_itsdangerous/test_encoding.py",
+                  "symbolName": "tests/test_itsdangerous/test_encoding.py:1",
+                  "startLine": 17,
+                  "endLine": 38,
+                  "score": 57.002,
+                  "relevant": false
+                }
+              ]
+            }
+          },
+          {
+            "name": "P03-key",
+            "query": "Signer derive_key secret_key",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 5,
+            "relevantRetrieved": 2,
+            "recallAtK": 0.4,
+            "precisionAtK": 0.666667,
+            "reciprocalRank": 1,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/signer.py",
+              "tokenBudget": 4000,
+              "usedTokens": 735,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 41,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 32,
+              "hits": [
+                {
+                  "rank": 1,
+                  "chunkId": "2124882038820474883",
+                  "filePath": "src/itsdangerous/signer.py",
+                  "symbolName": "src/itsdangerous/signer.py:181",
+                  "startLine": 182,
+                  "endLine": 201,
+                  "score": 254.716,
+                  "relevant": true
+                },
+                {
+                  "rank": 2,
+                  "chunkId": "2124882038820474882",
+                  "filePath": "src/itsdangerous/signer.py",
+                  "symbolName": "src/itsdangerous/signer.py:121",
+                  "startLine": 171,
+                  "endLine": 180,
+                  "score": 249.298,
+                  "relevant": true
+                },
+                {
+                  "rank": 3,
+                  "chunkId": "2124882038799503362",
+                  "filePath": "src/itsdangerous/serializer.py",
+                  "symbolName": "src/itsdangerous/serializer.py:181",
+                  "startLine": 233,
+                  "endLine": 240,
+                  "score": 236.219,
+                  "relevant": false
+                }
+              ]
+            }
+          },
+          {
+            "name": "P04-age",
+            "query": "TimestampSigner max_age SignatureExpired",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 4,
+            "relevantRetrieved": 2,
+            "recallAtK": 0.5,
+            "precisionAtK": 0.666667,
+            "reciprocalRank": 1,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/timed.py",
+              "tokenBudget": 4000,
+              "usedTokens": 1203,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 48,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 46,
+              "hits": [
+                {
+                  "rank": 1,
+                  "chunkId": "2124882038690451457",
+                  "filePath": "src/itsdangerous/timed.py",
+                  "symbolName": "src/itsdangerous/timed.py:181",
+                  "startLine": 181,
+                  "endLine": 202,
+                  "score": 37.87,
+                  "relevant": true
+                },
+                {
+                  "rank": 2,
+                  "chunkId": "2124882038686257154",
+                  "filePath": "src/itsdangerous/timed.py",
+                  "symbolName": "src/itsdangerous/timed.py:121",
+                  "startLine": 121,
+                  "endLine": 139,
+                  "score": 36.308,
+                  "relevant": true
+                },
+                {
+                  "rank": 3,
+                  "chunkId": "2124882038015168515",
+                  "filePath": "tests/test_itsdangerous/test_timed.py",
+                  "symbolName": "tests/test_itsdangerous/test_timed.py:61",
+                  "startLine": 61,
+                  "endLine": 85,
+                  "score": 33.3,
+                  "relevant": false
+                }
+              ]
+            }
+          },
+          {
+            "name": "P05-fallback",
+            "query": "Serializer iter_unsigners fallback_signers",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 7,
+            "relevantRetrieved": 1,
+            "recallAtK": 0.142857,
+            "precisionAtK": 0.333333,
+            "reciprocalRank": 1,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/serializer.py",
+              "tokenBudget": 4000,
+              "usedTokens": 599,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 38,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 38,
+              "hits": [
+                {
+                  "rank": 1,
+                  "chunkId": "2124882038799503363",
+                  "filePath": "src/itsdangerous/serializer.py",
+                  "symbolName": "src/itsdangerous/serializer.py:241",
+                  "startLine": 282,
+                  "endLine": 300,
+                  "score": 254.778,
+                  "relevant": true
+                },
+                {
+                  "rank": 2,
+                  "chunkId": "2124882038686257154",
+                  "filePath": "src/itsdangerous/timed.py",
+                  "symbolName": "src/itsdangerous/timed.py:121",
+                  "startLine": 172,
+                  "endLine": 180,
+                  "score": 236.323,
+                  "relevant": false
+                },
+                {
+                  "rank": 3,
+                  "chunkId": "2124882037973225474",
+                  "filePath": "tests/test_itsdangerous/test_serializer.py",
+                  "symbolName": "tests/test_itsdangerous/test_serializer.py:121",
+                  "startLine": 174,
+                  "endLine": 180,
+                  "score": 82.441,
+                  "relevant": false
+                }
+              ]
+            }
+          },
+          {
+            "name": "P06-uncompress",
+            "query": "URLSafeSerializerMixin zlib decompress",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 2,
+            "relevantRetrieved": 1,
+            "recallAtK": 0.5,
+            "precisionAtK": 0.333333,
+            "reciprocalRank": 1,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/url_safe.py",
+              "tokenBudget": 4000,
+              "usedTokens": 1203,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 35,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 32,
+              "hits": [
+                {
+                  "rank": 1,
+                  "chunkId": "2124882038728200194",
+                  "filePath": "src/itsdangerous/url_safe.py",
+                  "symbolName": "src/itsdangerous/url_safe.py:1",
+                  "startLine": 1,
+                  "endLine": 29,
+                  "score": 34.556,
+                  "relevant": true
+                },
+                {
+                  "rank": 2,
+                  "chunkId": "2124882038791114753",
+                  "filePath": "src/itsdangerous/serializer.py",
+                  "symbolName": "src/itsdangerous/serializer.py:1",
+                  "startLine": 1,
+                  "endLine": 25,
+                  "score": 19.889,
+                  "relevant": false
+                },
+                {
+                  "rank": 3,
+                  "chunkId": "2124882038795309057",
+                  "filePath": "src/itsdangerous/serializer.py",
+                  "symbolName": "src/itsdangerous/serializer.py:61",
+                  "startLine": 61,
+                  "endLine": 78,
+                  "score": 19.889,
+                  "relevant": false
+                }
+              ]
+            }
+          },
+          {
+            "name": "P07-error-cn",
+            "query": "签名验证失败时抛出的异常在哪里定义？",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 2,
+            "relevantRetrieved": 0,
+            "recallAtK": 0,
+            "precisionAtK": 0,
+            "reciprocalRank": 0,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/exc.py",
+              "tokenBudget": 4000,
+              "usedTokens": 0,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 192,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 61,
+              "hits": []
+            }
+          },
+          {
+            "name": "P08-age-cn",
+            "query": "带时间戳的令牌如何检查是否过期？",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 4,
+            "relevantRetrieved": 0,
+            "recallAtK": 0,
+            "precisionAtK": 0,
+            "reciprocalRank": 0,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/timed.py",
+              "tokenBudget": 4000,
+              "usedTokens": 0,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 192,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 42,
+              "hits": []
+            }
+          },
+          {
+            "name": "P09-dumps-cn",
+            "query": "对象序列化并附加签名在哪里实现？",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 7,
+            "relevantRetrieved": 0,
+            "recallAtK": 0,
+            "precisionAtK": 0,
+            "reciprocalRank": 0,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/serializer.py",
+              "tokenBudget": 4000,
+              "usedTokens": 0,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 192,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 38,
+              "hits": []
+            }
+          },
+          {
+            "name": "P10-json-cn",
+            "query": "JSON 序列化采用哪些默认选项？",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 1,
+            "relevantRetrieved": 1,
+            "recallAtK": 1,
+            "precisionAtK": 0.333333,
+            "reciprocalRank": 1,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/_json.py",
+              "tokenBudget": 4000,
+              "usedTokens": 859,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 12,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 17,
+              "hits": [
+                {
+                  "rank": 1,
+                  "chunkId": "2124882038669479937",
+                  "filePath": "src/itsdangerous/_json.py",
+                  "symbolName": "src/itsdangerous/_json.py:1",
+                  "startLine": 1,
+                  "endLine": 19,
+                  "score": 19.773,
+                  "relevant": true
+                },
+                {
+                  "rank": 2,
+                  "chunkId": "2124882038229078017",
+                  "filePath": ".devcontainer/devcontainer.json",
+                  "symbolName": ".devcontainer/devcontainer.json:1",
+                  "startLine": 1,
+                  "endLine": 18,
+                  "score": 12.386,
+                  "relevant": false
+                },
+                {
+                  "rank": 3,
+                  "chunkId": "2124882038791114753",
+                  "filePath": "src/itsdangerous/serializer.py",
+                  "symbolName": "src/itsdangerous/serializer.py:1",
+                  "startLine": 1,
+                  "endLine": 25,
+                  "score": 8.773,
+                  "relevant": false
+                }
+              ]
+            }
+          },
+          {
+            "name": "P11-compress",
+            "query": "URLSafeSerializerMixin dump_payload compress",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 2,
+            "relevantRetrieved": 1,
+            "recallAtK": 0.5,
+            "precisionAtK": 0.333333,
+            "reciprocalRank": 1,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/url_safe.py",
+              "tokenBudget": 4000,
+              "usedTokens": 968,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 42,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 28,
+              "hits": [
+                {
+                  "rank": 1,
+                  "chunkId": "2124882038728200194",
+                  "filePath": "src/itsdangerous/url_safe.py",
+                  "symbolName": "src/itsdangerous/url_safe.py:1",
+                  "startLine": 50,
+                  "endLine": 60,
+                  "score": 247.733,
+                  "relevant": true
+                },
+                {
+                  "rank": 2,
+                  "chunkId": "2124882038799503363",
+                  "filePath": "src/itsdangerous/serializer.py",
+                  "symbolName": "src/itsdangerous/serializer.py:241",
+                  "startLine": 267,
+                  "endLine": 287,
+                  "score": 246.476,
+                  "relevant": false
+                },
+                {
+                  "rank": 3,
+                  "chunkId": "2124882038803697665",
+                  "filePath": "src/itsdangerous/serializer.py",
+                  "symbolName": "src/itsdangerous/serializer.py:301",
+                  "startLine": 311,
+                  "endLine": 331,
+                  "score": 68.576,
+                  "relevant": false
+                }
+              ]
+            }
+          },
+          {
+            "name": "P12-bytes",
+            "query": "want_bytes UTF-8 bytes",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 1,
+            "relevantRetrieved": 1,
+            "recallAtK": 1,
+            "precisionAtK": 0.333333,
+            "reciprocalRank": 1,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/encoding.py",
+              "tokenBudget": 4000,
+              "usedTokens": 1203,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 35,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 19,
+              "hits": [
+                {
+                  "rank": 1,
+                  "chunkId": "2124882038703034369",
+                  "filePath": "src/itsdangerous/encoding.py",
+                  "symbolName": "src/itsdangerous/encoding.py:1",
+                  "startLine": 1,
+                  "endLine": 35,
+                  "score": 234.084,
+                  "relevant": true
+                },
+                {
+                  "rank": 2,
+                  "chunkId": "2124882038799503363",
+                  "filePath": "src/itsdangerous/serializer.py",
+                  "symbolName": "src/itsdangerous/serializer.py:241",
+                  "startLine": 273,
+                  "endLine": 290,
+                  "score": 54.304,
+                  "relevant": false
+                },
+                {
+                  "rank": 3,
+                  "chunkId": "2124882038803697665",
+                  "filePath": "src/itsdangerous/serializer.py",
+                  "symbolName": "src/itsdangerous/serializer.py:301",
+                  "startLine": 311,
+                  "endLine": 331,
+                  "score": 53.142,
+                  "relevant": false
+                }
+              ]
+            }
+          },
+          {
+            "name": "C01-missing",
+            "query": "deliberately missing control file",
+            "topK": 3,
+            "expectationResolved": false,
+            "expectedCount": 0,
+            "relevantRetrieved": 0,
+            "recallAtK": 0,
+            "precisionAtK": 0,
+            "reciprocalRank": 0,
+            "note": "预期文件或符号未在当前revision中建立索引",
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/__missing_control__.py",
+              "tokenBudget": 4000,
+              "usedTokens": 0,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "NOT_RUN",
+              "candidateCount": 0,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 0,
+              "hits": []
+            }
+          }
+        ],
+        "datasetFingerprint": "b1ff7debabf28818b2b32f5e1af2f334c47bddb1eb0640f0c323c519d6a34677"
+      }
+    },
+    {
+      "budget": 4000,
+      "repeat": 3,
+      "run": {
+        "id": "2124883217977741313",
+        "projectId": "2124882024677281793",
+        "revision": "672971d66a2ef9f85151e53283113f33d642dabd",
+        "datasetVersion": "itsdangerous-location-v1",
+        "retrievalConfigVersion": "lexical-graph-v3",
+        "retrievalMode": "LEXICAL",
+        "status": "SUCCEEDED",
+        "totalCases": 13,
+        "resolvedCases": 12,
+        "recallAtK": 0.503571,
+        "precisionAtK": 0.305556,
+        "hitRateAtK": 0.75,
+        "meanReciprocalRank": 0.75,
+        "createdAt": "2026-11-23T23:10:11.82159",
+        "finishedAt": "2026-11-23T23:10:12.245797",
+        "cases": [
+          {
+            "name": "P01-encode",
+            "query": "base64_encode",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 1,
+            "relevantRetrieved": 1,
+            "recallAtK": 1,
+            "precisionAtK": 0.333333,
+            "reciprocalRank": 1,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/encoding.py",
+              "tokenBudget": 4000,
+              "usedTokens": 981,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 16,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 15,
+              "hits": [
+                {
+                  "rank": 1,
+                  "chunkId": "2124882038703034369",
+                  "filePath": "src/itsdangerous/encoding.py",
+                  "symbolName": "src/itsdangerous/encoding.py:1",
+                  "startLine": 12,
+                  "endLine": 38,
+                  "score": 237.917,
+                  "relevant": true
+                },
+                {
+                  "rank": 2,
+                  "chunkId": "2124882037990002689",
+                  "filePath": "tests/test_itsdangerous/test_encoding.py",
+                  "symbolName": "tests/test_itsdangerous/test_encoding.py:1",
+                  "startLine": 14,
+                  "endLine": 38,
+                  "score": 56.048,
+                  "relevant": false
+                },
+                {
+                  "rank": 3,
+                  "chunkId": "2124882038682062849",
+                  "filePath": "src/itsdangerous/timed.py",
+                  "symbolName": "src/itsdangerous/timed.py:1",
+                  "startLine": 46,
+                  "endLine": 60,
+                  "score": 55.253,
+                  "relevant": false
+                }
+              ]
+            }
+          },
+          {
+            "name": "P02-decode",
+            "query": "base64_decode",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 1,
+            "relevantRetrieved": 1,
+            "recallAtK": 1,
+            "precisionAtK": 0.333333,
+            "reciprocalRank": 1,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/encoding.py",
+              "tokenBudget": 4000,
+              "usedTokens": 1082,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 18,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 17,
+              "hits": [
+                {
+                  "rank": 1,
+                  "chunkId": "2124882038703034369",
+                  "filePath": "src/itsdangerous/encoding.py",
+                  "symbolName": "src/itsdangerous/encoding.py:1",
+                  "startLine": 22,
+                  "endLine": 46,
+                  "score": 236.145,
+                  "relevant": true
+                },
+                {
+                  "rank": 2,
+                  "chunkId": "2124882038728200194",
+                  "filePath": "src/itsdangerous/url_safe.py",
+                  "symbolName": "src/itsdangerous/url_safe.py:1",
+                  "startLine": 32,
+                  "endLine": 56,
+                  "score": 57.002,
+                  "relevant": false
+                },
+                {
+                  "rank": 3,
+                  "chunkId": "2124882037990002689",
+                  "filePath": "tests/test_itsdangerous/test_encoding.py",
+                  "symbolName": "tests/test_itsdangerous/test_encoding.py:1",
+                  "startLine": 17,
+                  "endLine": 38,
+                  "score": 57.002,
+                  "relevant": false
+                }
+              ]
+            }
+          },
+          {
+            "name": "P03-key",
+            "query": "Signer derive_key secret_key",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 5,
+            "relevantRetrieved": 2,
+            "recallAtK": 0.4,
+            "precisionAtK": 0.666667,
+            "reciprocalRank": 1,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/signer.py",
+              "tokenBudget": 4000,
+              "usedTokens": 735,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 41,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 36,
+              "hits": [
+                {
+                  "rank": 1,
+                  "chunkId": "2124882038820474883",
+                  "filePath": "src/itsdangerous/signer.py",
+                  "symbolName": "src/itsdangerous/signer.py:181",
+                  "startLine": 182,
+                  "endLine": 201,
+                  "score": 254.716,
+                  "relevant": true
+                },
+                {
+                  "rank": 2,
+                  "chunkId": "2124882038820474882",
+                  "filePath": "src/itsdangerous/signer.py",
+                  "symbolName": "src/itsdangerous/signer.py:121",
+                  "startLine": 171,
+                  "endLine": 180,
+                  "score": 249.298,
+                  "relevant": true
+                },
+                {
+                  "rank": 3,
+                  "chunkId": "2124882038799503362",
+                  "filePath": "src/itsdangerous/serializer.py",
+                  "symbolName": "src/itsdangerous/serializer.py:181",
+                  "startLine": 233,
+                  "endLine": 240,
+                  "score": 236.219,
+                  "relevant": false
+                }
+              ]
+            }
+          },
+          {
+            "name": "P04-age",
+            "query": "TimestampSigner max_age SignatureExpired",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 4,
+            "relevantRetrieved": 2,
+            "recallAtK": 0.5,
+            "precisionAtK": 0.666667,
+            "reciprocalRank": 1,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/timed.py",
+              "tokenBudget": 4000,
+              "usedTokens": 1203,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 48,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 47,
+              "hits": [
+                {
+                  "rank": 1,
+                  "chunkId": "2124882038690451457",
+                  "filePath": "src/itsdangerous/timed.py",
+                  "symbolName": "src/itsdangerous/timed.py:181",
+                  "startLine": 181,
+                  "endLine": 202,
+                  "score": 37.87,
+                  "relevant": true
+                },
+                {
+                  "rank": 2,
+                  "chunkId": "2124882038686257154",
+                  "filePath": "src/itsdangerous/timed.py",
+                  "symbolName": "src/itsdangerous/timed.py:121",
+                  "startLine": 121,
+                  "endLine": 139,
+                  "score": 36.308,
+                  "relevant": true
+                },
+                {
+                  "rank": 3,
+                  "chunkId": "2124882038015168515",
+                  "filePath": "tests/test_itsdangerous/test_timed.py",
+                  "symbolName": "tests/test_itsdangerous/test_timed.py:61",
+                  "startLine": 61,
+                  "endLine": 85,
+                  "score": 33.3,
+                  "relevant": false
+                }
+              ]
+            }
+          },
+          {
+            "name": "P05-fallback",
+            "query": "Serializer iter_unsigners fallback_signers",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 7,
+            "relevantRetrieved": 1,
+            "recallAtK": 0.142857,
+            "precisionAtK": 0.333333,
+            "reciprocalRank": 1,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/serializer.py",
+              "tokenBudget": 4000,
+              "usedTokens": 599,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 38,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 38,
+              "hits": [
+                {
+                  "rank": 1,
+                  "chunkId": "2124882038799503363",
+                  "filePath": "src/itsdangerous/serializer.py",
+                  "symbolName": "src/itsdangerous/serializer.py:241",
+                  "startLine": 282,
+                  "endLine": 300,
+                  "score": 254.778,
+                  "relevant": true
+                },
+                {
+                  "rank": 2,
+                  "chunkId": "2124882038686257154",
+                  "filePath": "src/itsdangerous/timed.py",
+                  "symbolName": "src/itsdangerous/timed.py:121",
+                  "startLine": 172,
+                  "endLine": 180,
+                  "score": 236.323,
+                  "relevant": false
+                },
+                {
+                  "rank": 3,
+                  "chunkId": "2124882037973225474",
+                  "filePath": "tests/test_itsdangerous/test_serializer.py",
+                  "symbolName": "tests/test_itsdangerous/test_serializer.py:121",
+                  "startLine": 174,
+                  "endLine": 180,
+                  "score": 82.441,
+                  "relevant": false
+                }
+              ]
+            }
+          },
+          {
+            "name": "P06-uncompress",
+            "query": "URLSafeSerializerMixin zlib decompress",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 2,
+            "relevantRetrieved": 1,
+            "recallAtK": 0.5,
+            "precisionAtK": 0.333333,
+            "reciprocalRank": 1,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/url_safe.py",
+              "tokenBudget": 4000,
+              "usedTokens": 1203,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 35,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 31,
+              "hits": [
+                {
+                  "rank": 1,
+                  "chunkId": "2124882038728200194",
+                  "filePath": "src/itsdangerous/url_safe.py",
+                  "symbolName": "src/itsdangerous/url_safe.py:1",
+                  "startLine": 1,
+                  "endLine": 29,
+                  "score": 34.556,
+                  "relevant": true
+                },
+                {
+                  "rank": 2,
+                  "chunkId": "2124882038791114753",
+                  "filePath": "src/itsdangerous/serializer.py",
+                  "symbolName": "src/itsdangerous/serializer.py:1",
+                  "startLine": 1,
+                  "endLine": 25,
+                  "score": 19.889,
+                  "relevant": false
+                },
+                {
+                  "rank": 3,
+                  "chunkId": "2124882038795309057",
+                  "filePath": "src/itsdangerous/serializer.py",
+                  "symbolName": "src/itsdangerous/serializer.py:61",
+                  "startLine": 61,
+                  "endLine": 78,
+                  "score": 19.889,
+                  "relevant": false
+                }
+              ]
+            }
+          },
+          {
+            "name": "P07-error-cn",
+            "query": "签名验证失败时抛出的异常在哪里定义？",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 2,
+            "relevantRetrieved": 0,
+            "recallAtK": 0,
+            "precisionAtK": 0,
+            "reciprocalRank": 0,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/exc.py",
+              "tokenBudget": 4000,
+              "usedTokens": 0,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 192,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 58,
+              "hits": []
+            }
+          },
+          {
+            "name": "P08-age-cn",
+            "query": "带时间戳的令牌如何检查是否过期？",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 4,
+            "relevantRetrieved": 0,
+            "recallAtK": 0,
+            "precisionAtK": 0,
+            "reciprocalRank": 0,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/timed.py",
+              "tokenBudget": 4000,
+              "usedTokens": 0,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 192,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 42,
+              "hits": []
+            }
+          },
+          {
+            "name": "P09-dumps-cn",
+            "query": "对象序列化并附加签名在哪里实现？",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 7,
+            "relevantRetrieved": 0,
+            "recallAtK": 0,
+            "precisionAtK": 0,
+            "reciprocalRank": 0,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/serializer.py",
+              "tokenBudget": 4000,
+              "usedTokens": 0,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 192,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 42,
+              "hits": []
+            }
+          },
+          {
+            "name": "P10-json-cn",
+            "query": "JSON 序列化采用哪些默认选项？",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 1,
+            "relevantRetrieved": 1,
+            "recallAtK": 1,
+            "precisionAtK": 0.333333,
+            "reciprocalRank": 1,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/_json.py",
+              "tokenBudget": 4000,
+              "usedTokens": 859,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 12,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 16,
+              "hits": [
+                {
+                  "rank": 1,
+                  "chunkId": "2124882038669479937",
+                  "filePath": "src/itsdangerous/_json.py",
+                  "symbolName": "src/itsdangerous/_json.py:1",
+                  "startLine": 1,
+                  "endLine": 19,
+                  "score": 19.773,
+                  "relevant": true
+                },
+                {
+                  "rank": 2,
+                  "chunkId": "2124882038229078017",
+                  "filePath": ".devcontainer/devcontainer.json",
+                  "symbolName": ".devcontainer/devcontainer.json:1",
+                  "startLine": 1,
+                  "endLine": 18,
+                  "score": 12.386,
+                  "relevant": false
+                },
+                {
+                  "rank": 3,
+                  "chunkId": "2124882038791114753",
+                  "filePath": "src/itsdangerous/serializer.py",
+                  "symbolName": "src/itsdangerous/serializer.py:1",
+                  "startLine": 1,
+                  "endLine": 25,
+                  "score": 8.773,
+                  "relevant": false
+                }
+              ]
+            }
+          },
+          {
+            "name": "P11-compress",
+            "query": "URLSafeSerializerMixin dump_payload compress",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 2,
+            "relevantRetrieved": 1,
+            "recallAtK": 0.5,
+            "precisionAtK": 0.333333,
+            "reciprocalRank": 1,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/url_safe.py",
+              "tokenBudget": 4000,
+              "usedTokens": 968,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 42,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 32,
+              "hits": [
+                {
+                  "rank": 1,
+                  "chunkId": "2124882038728200194",
+                  "filePath": "src/itsdangerous/url_safe.py",
+                  "symbolName": "src/itsdangerous/url_safe.py:1",
+                  "startLine": 50,
+                  "endLine": 60,
+                  "score": 247.733,
+                  "relevant": true
+                },
+                {
+                  "rank": 2,
+                  "chunkId": "2124882038799503363",
+                  "filePath": "src/itsdangerous/serializer.py",
+                  "symbolName": "src/itsdangerous/serializer.py:241",
+                  "startLine": 267,
+                  "endLine": 287,
+                  "score": 246.476,
+                  "relevant": false
+                },
+                {
+                  "rank": 3,
+                  "chunkId": "2124882038803697665",
+                  "filePath": "src/itsdangerous/serializer.py",
+                  "symbolName": "src/itsdangerous/serializer.py:301",
+                  "startLine": 311,
+                  "endLine": 331,
+                  "score": 68.576,
+                  "relevant": false
+                }
+              ]
+            }
+          },
+          {
+            "name": "P12-bytes",
+            "query": "want_bytes UTF-8 bytes",
+            "topK": 3,
+            "expectationResolved": true,
+            "expectedCount": 1,
+            "relevantRetrieved": 1,
+            "recallAtK": 1,
+            "precisionAtK": 0.333333,
+            "reciprocalRank": 1,
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/encoding.py",
+              "tokenBudget": 4000,
+              "usedTokens": 1203,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "LEXICAL",
+              "embeddingProvider": "LOCAL",
+              "embeddingModel": "code-hash-v1",
+              "candidateCount": 35,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 24,
+              "hits": [
+                {
+                  "rank": 1,
+                  "chunkId": "2124882038703034369",
+                  "filePath": "src/itsdangerous/encoding.py",
+                  "symbolName": "src/itsdangerous/encoding.py:1",
+                  "startLine": 1,
+                  "endLine": 35,
+                  "score": 234.084,
+                  "relevant": true
+                },
+                {
+                  "rank": 2,
+                  "chunkId": "2124882038799503363",
+                  "filePath": "src/itsdangerous/serializer.py",
+                  "symbolName": "src/itsdangerous/serializer.py:241",
+                  "startLine": 273,
+                  "endLine": 290,
+                  "score": 54.304,
+                  "relevant": false
+                },
+                {
+                  "rank": 3,
+                  "chunkId": "2124882038803697665",
+                  "filePath": "src/itsdangerous/serializer.py",
+                  "symbolName": "src/itsdangerous/serializer.py:301",
+                  "startLine": 311,
+                  "endLine": 331,
+                  "score": 53.142,
+                  "relevant": false
+                }
+              ]
+            }
+          },
+          {
+            "name": "C01-missing",
+            "query": "deliberately missing control file",
+            "topK": 3,
+            "expectationResolved": false,
+            "expectedCount": 0,
+            "relevantRetrieved": 0,
+            "recallAtK": 0,
+            "precisionAtK": 0,
+            "reciprocalRank": 0,
+            "note": "预期文件或符号未在当前revision中建立索引",
+            "audit": {
+              "expectedFilePath": "src/itsdangerous/__missing_control__.py",
+              "tokenBudget": 4000,
+              "usedTokens": 0,
+              "configVersion": "lexical-graph-v3",
+              "executedMode": "NOT_RUN",
+              "candidateCount": 0,
+              "candidateLimitReached": false,
+              "referenceLimitReached": false,
+              "vectorCandidateCount": 0,
+              "vectorLimitReached": false,
+              "elapsedMs": 0,
+              "hits": []
+            }
+          }
+        ],
+        "datasetFingerprint": "b1ff7debabf28818b2b32f5e1af2f334c47bddb1eb0640f0c323c519d6a34677"
+      }
+    }
+  ]
+}
