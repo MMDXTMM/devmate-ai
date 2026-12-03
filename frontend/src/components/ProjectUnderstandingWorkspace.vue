@@ -40,7 +40,9 @@ const errorMessage = ref('')
 let overviewEpoch = 0
 onBeforeUnmount(() => { overviewEpoch += 1 })
 
-const supportsJavaReview = computed(() => loading.value || !documents.value.length || documents.value.length >= 200 || documents.value.some(item => item.fileType === 'JAVA'))
+const supportsJavaReview = computed(() => loading.value
+  || Boolean(props.reviewWorkflow)
+  || documents.value.some(item => item.fileType === 'JAVA'))
 const sourceFiles = computed(() => documents.value.filter((item) => item.sourceKind === 'SOURCE_CODE'))
 const configurationFiles = computed(() => documents.value.filter((item) => item.sourceKind === 'CONFIGURATION'))
 const databaseFiles = computed(() => documents.value.filter((item) => item.sourceKind === 'DATABASE_SCHEMA'))

@@ -103,6 +103,33 @@ describe('ProjectUnderstandingWorkspace', () => {
     expect(wrapper.emitted('retrievalEvaluation')).toHaveLength(1)
   })
 
+  it('does not offer Java review for a large text-only project', async () => {
+    vi.spyOn(projectApi, 'listSourceDocuments').mockResolvedValue(
+      Array.from({ length: 200 }, (_, index) => ({
+        id: String(index + 1),
+        fileName: `module-${index}.py`,
+        filePath: `src/module-${index}.py`,
+        sourceKind: 'SOURCE_CODE',
+        fileType: 'TEXT',
+        revision: project.currentRevision!,
+        structureVersion: 'source-structure-v2',
+        status: 'PARSED',
+        chunkCount: 1,
+      })),
+    )
+    vi.spyOn(projectApi, 'listSourceReferences').mockResolvedValue([])
+
+    const wrapper = mount(ProjectUnderstandingWorkspace, {
+      global: { stubs: { WorkspaceProjectGuide: true } },
+      props: { project, parsing: false, rebuilding: false, deleting: false, reviewing: false },
+    })
+    await flushPromises()
+
+    expect(wrapper.find('.review-primary-action').exists()).toBe(false)
+    expect(wrapper.get('.advanced-actions').text()).not.toContain('静态检查')
+    expect(wrapper.get('.advanced-actions').text()).not.toContain('审查评测')
+  })
+
   it('passes a suggested business question to the AI conversation', async () => {
     vi.spyOn(projectApi, 'listSourceDocuments').mockResolvedValue([])
     vi.spyOn(projectApi, 'listSourceReferences').mockResolvedValue([])
